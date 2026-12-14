@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lyrish"
+version = "0.1.0"
+description = "Reproductor de terminal con letras sincronizadas"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "rich",
+    "prompt_toolkit",
+    "pygame",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+lyrish = "lyrish.app:main"
+
+[tool.setuptools.packages.find]
+include = ["lyrish*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

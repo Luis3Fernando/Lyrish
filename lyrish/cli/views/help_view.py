@@ -20,7 +20,7 @@ def _commands_table(commands: Iterable[Command]) -> Table:
     table.add_column("Alias", style="muted")
     table.add_column("Descripción", style="text")
     for command in commands:
-        table.add_row(command.signature, ", ".join(command.aliases), command.description)
+        table.add_row(Text(command.signature), Text(", ".join(command.aliases)), Text(command.description))
     return table
 
 

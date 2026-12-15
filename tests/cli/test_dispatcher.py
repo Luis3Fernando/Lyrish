@@ -34,7 +34,7 @@ def test_unknown_command_without_match_points_to_help(session: Session, output: 
 
 def test_help_lists_every_command(session: Session, output: StringIO) -> None:
     handle_input(session, "/ayuda")
-    assert all(command.name in output.getvalue() for command in session.commands)
+    assert all(command.signature in output.getvalue() for command in session.commands)
 
 
 def test_missing_file_reports_error(session: Session, output: StringIO, tmp_path: Path) -> None:

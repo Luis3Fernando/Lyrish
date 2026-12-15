@@ -20,7 +20,7 @@ def render_theme_list(themes: Iterable[ColorTheme], current: ColorTheme, change_
     table.add_column()
     for theme in themes:
         table.add_row(_theme_name(theme, theme == current), _swatch(theme), Text(theme.description, style="muted"))
-    hint = Text.from_markup(f"{INDENT}[muted]Usa[/muted] [accent]{change_usage}[/accent] [muted]para cambiarlo.[/muted]")
+    hint = Text.assemble(INDENT, ("Usa ", "muted"), (change_usage, "accent"), (" para cambiarlo.", "muted"))
     return Group(framed_panel(table, title="Temas"), hint)
 
 

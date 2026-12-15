@@ -3,32 +3,32 @@ from prompt_toolkit import PromptSession
 from prompt_toolkit.formatted_text import FormattedText
 from prompt_toolkit.history import InMemoryHistory
 
-from lyrish.cli import ui
-from lyrish.cli.commands import handle_input
+from lyrish.cli.commands.clear_command import show_welcome
 from lyrish.cli.completer import LyrishCompleter
-from lyrish.cli.themes import get_theme
+from lyrish.cli.dispatcher import handle_input
+from lyrish.cli.session import Session
+from lyrish.cli.themes.models import ColorTheme
+from lyrish.cli.views.welcome_view import render_farewell
+
+PROMPT_NAME = "lyrish"
+PROMPT_SYMBOL = "❯ "
 
 
-def _prompt_message():
-    color = get_theme(ui.current_theme())["prompt"]
-    return FormattedText([(f"bold {color}", "lyrish"), ("", " "), (color, "❯ ")])
-
-
-def run(session):
-    prompt = PromptSession(history=InMemoryHistory(), completer=LyrishCompleter())
-
-    ui.show_welcome()
+def run_shell(session: Session) -> None:
+    prompt = PromptSession(history=InMemoryHistory(), completer=LyrishCompleter(session.commands))
+    show_welcome(session)
 
     while session.running:
         try:
-            text = prompt.prompt(_prompt_message)
+            text = prompt.prompt(lambda: _prompt_message(session.terminal.theme))
         except KeyboardInterrupt:
-            # Ctrl+C en el prompt solo limpia la línea.
             continue
         except EOFError:
-            # Ctrl+D sale.
             break
-
         handle_input(session, text)
 
-    ui.console.print("\n  [brand]♪[/brand] [muted]Gracias por usar Lyrish. ¡Hasta la próxima![/muted]\n")
+    session.terminal.show(render_farewell())
+
+
+def _prompt_message(theme: ColorTheme) -> FormattedText:
+    return FormattedText([(f"bold {theme.brand}", PROMPT_NAME), ("", " "), (theme.brand, PROMPT_SYMBOL)])

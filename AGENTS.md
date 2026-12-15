@@ -41,21 +41,69 @@ The goal: **any local song plays, and its lyrics show up in real time.**
 
 ## Structure
 
-The code is organized by feature. Each folder inside `lyrish/` is one part of the app.
+The code follows a NestJS-style layout: features are **modules** under `lyrish/modules/`, the terminal is the presentation layer under `lyrish/cli/`, and `app.py` is the composition root (like `AppModule`).
 
 ```
 lyrish/
-├── app.py        # Composition root: builds the pieces and wires them together
-├── playback/     # Audio playback
-├── lyrics/       # Lyrics model, LRC format, lyrics sources
-└── cli/          # Terminal UI: prompt, commands, autocomplete, themes
-tests/
-└── fixtures/     # Small sample files used by tests
+├── app.py                     # Composition root: builds the pieces and wires them together
+├── modules/                   # Features (domain + logic + adapters)
+│   ├── playback/
+│   │   ├── audio_formats.py   #   Supported audio formats
+│   │   ├── interfaces.py      #   Player protocol
+│   │   ├── playback_clock.py  #   Elapsed time without pauses
+│   │   └── adapters/
+│   │       └── pygame_player.py
+│   └── lyrics/
+│       ├── models.py          #   LyricLine
+│       └── lrc_parser.py      #   LRC format
+└── cli/                       # Presentation layer: the interactive terminal
+    ├── shell.py               #   Prompt loop
+    ├── dispatcher.py          #   Routes input to a command or to a song
+    ├── song_opener.py         #   Opens a song from a pasted path
+    ├── completer.py           #   Autocomplete
+    ├── session.py             #   Session state
+    ├── terminal.py            #   Prints views and messages with the active theme
+    ├── commands/              #   One file per command, plus catalog and registry
+    ├── views/                 #   Build what is drawn (renderables)
+    └── themes/                #   Color theme model and catalog
+tests/                         # Mirrors lyrish/: tests/cli/, tests/modules/<module>/
+└── fixtures/                  # Small sample files used by tests
 ```
 
-- **Dependency rule:** `cli/` may import from any feature. No feature imports from `cli/`.
-- A new feature gets its own folder (for example `library/` for saved folders and history).
-- Concrete implementations (pygame, HTTP clients, file storage) are created in `app.py` and passed in. Features never build their own dependencies.
+### Module convention
+
+Every module in `modules/` uses the same file names, so any module reads the same way. A module only has the files it needs.
+
+| File | Holds | Nest equivalent |
+|------|-------|-----------------|
+| `models.py` | Frozen dataclasses of the domain. No I/O, no external libraries | `*.entity.ts` |
+| `interfaces.py` | Small `typing.Protocol` contracts | `interfaces/` |
+| `service.py` | Logic that coordinates the module's pieces through its interfaces | `*.service.ts` |
+| `adapters/` | Concrete implementations of the interfaces (pygame, HTTP, files, tags). One class per file, named after the technology: `pygame_player.py`, `lrclib_source.py` | providers |
+| `<topic>.py` | Pure logic with one job, named after what it does: `lrc_parser.py`, `audio_formats.py` | helpers |
+
+- A new feature is a new folder in `modules/` (for example `modules/library/` for saved folders and history).
+- Only `adapters/` may do I/O (disk, network, audio). Everything else in a module is pure and testable without them.
+
+### CLI convention
+
+| Folder / file | Holds | Nest equivalent |
+|---------------|-------|-----------------|
+| `commands/<name>_command.py` | One command: its handler and its `Command` constant (`THEME_COMMAND`) | controller |
+| `commands/catalog.py` | The tuple of all commands. Adding a command is adding it here | module `controllers` |
+| `views/<name>_view.py` | Functions `render_*` that return rich renderables. They never print | components |
+| `views/layout.py` | Shared visual pieces: panel, indent, paddings | shared styles |
+| `themes/catalog.py` | The tuple of all themes | config |
+| `terminal.py` | The only place that prints | renderer |
+
+- Commands receive `(session, arguments)` and reach the terminal and the commands through `session`. No global state.
+- A command that takes arguments declares `suggest_arguments`; the completer never names a specific command.
+
+### Dependency rules
+
+- `cli/` may import from `modules/`. Nothing in `modules/` imports from `cli/`.
+- A module may import another module's `models.py` and `interfaces.py`, never its adapters.
+- Concrete implementations (pygame, HTTP clients, file storage, the rich `Console`) are created only in `app.py` and passed in. Modules never build their own dependencies.
 
 ## Code rules
 
@@ -103,7 +151,9 @@ tests/
 
 ## Tests
 
-- `pytest`, with tests in `tests/` named after the feature (`test_lrc.py`, `test_commands.py`).
+- `pytest`. The `tests/` tree mirrors `lyrish/`, and each test file is named after the file it tests: `lyrish/modules/lyrics/lrc_parser.py` → `tests/modules/lyrics/test_lrc_parser.py`. Test file names are unique across the whole tree.
+- Shared fixtures live in `tests/conftest.py` (for example a `session` whose terminal output is captured). Fixture files are read with paths relative to the test file, never to the working directory.
+- Adapters are replaced with fakes in tests (for example a fake clock); tests never touch audio, the network or the user's config directory.
 - Pure logic (parsing, lyrics lookup order, library scanning) must be tested.
 - Run `pytest` before proposing a commit. All tests must pass.
 

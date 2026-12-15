@@ -18,27 +18,33 @@ Pega la ruta de una canción o escribe `/ayuda` para ver los comandos.
 
 ## Arquitectura
 
-Organizado por funcionalidad: cada carpeta es una parte de la app.
+Estilo NestJS: cada funcionalidad es un **módulo** en `modules/`, la terminal es la
+capa de presentación en `cli/` y `app.py` conecta todo (como el `AppModule`).
 
 ```
 lyrish/
-├── app.py            # Crea las piezas y las conecta
-├── playback/         # Reproducir audio
-│   ├── player.py     #   Reproductor (pygame)
-│   └── formats.py    #   Formatos de audio soportados
-├── lyrics/           # Letras
-│   ├── models.py     #   LyricLine
-│   └── lrc.py        #   Lectura del formato .lrc
-└── cli/              # Interfaz de terminal
-    ├── shell.py      #   Bucle del prompt
-    ├── commands.py   #   Comandos (/ayuda, /tema, ...)
-    ├── completer.py  #   Autocompletado
-    ├── session.py    #   Estado de la sesión
-    ├── ui.py         #   Todo lo que se dibuja
-    └── themes.py     #   Paletas de color
+├── app.py                     # Crea las piezas y las conecta
+├── modules/                   # Funcionalidades
+│   ├── playback/              #   Reproducir audio
+│   │   ├── audio_formats.py   #     Formatos soportados
+│   │   ├── interfaces.py      #     Contrato Player
+│   │   ├── playback_clock.py  #     Tiempo transcurrido sin pausas
+│   │   └── adapters/          #     Implementaciones (pygame)
+│   └── lyrics/                #   Letras
+│       ├── models.py          #     LyricLine
+│       └── lrc_parser.py      #     Formato .lrc
+└── cli/                       # Terminal interactiva
+    ├── shell.py               #   Bucle del prompt
+    ├── dispatcher.py          #   Comando o canción
+    ├── commands/              #   Un archivo por comando (/ayuda, /tema, ...)
+    ├── views/                 #   Lo que se dibuja
+    └── themes/                #   Paletas de color
 ```
 
-**Regla:** `cli/` puede usar cualquier otra carpeta, pero ninguna carpeta usa `cli/`.
+Cada módulo usa los mismos nombres de archivo: `models.py`, `interfaces.py`,
+`service.py` y `adapters/`. Las reglas completas están en `AGENTS.md`.
+
+**Regla:** `cli/` puede usar `modules/`, pero ningún módulo usa `cli/`.
 Así la lógica (reproducir, buscar letras) no depende de la terminal.
 
 Próximas piezas: fuentes de letras en `lyrics/` (archivo local, letra dentro

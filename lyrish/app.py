@@ -1,11 +1,15 @@
-"""Punto de composición: crea las piezas de la app y las conecta.
+"""Punto de composición: crea las piezas de la app y las conecta."""
+from rich.console import Console
 
-Cuando existan el buscador de letras, el historial y el reproductor en
-sesión, se construyen aquí y se inyectan en la sesión de la CLI.
-"""
+from lyrish.cli.commands.catalog import COMMANDS
+from lyrish.cli.commands.command_registry import CommandRegistry
 from lyrish.cli.session import Session
-from lyrish.cli.shell import run
+from lyrish.cli.shell import run_shell
+from lyrish.cli.terminal import Terminal
+from lyrish.cli.themes.catalog import DEFAULT_THEME
 
 
-def main():
-    run(Session())
+def main() -> None:
+    terminal = Terminal(Console(), DEFAULT_THEME)
+    session = Session(terminal=terminal, commands=CommandRegistry(COMMANDS))
+    run_shell(session)

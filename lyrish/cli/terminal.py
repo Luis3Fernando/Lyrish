@@ -6,6 +6,7 @@ from typing import Callable, Iterator
 from rich.console import Console, RenderableType
 from rich.live import Live
 from rich.markup import escape
+from rich.text import Text
 
 from lyrish.cli.themes.models import ColorTheme
 from lyrish.cli.views.layout import INDENT
@@ -42,6 +43,11 @@ class Terminal:
     def live(self) -> Iterator[LiveUpdate]:
         with Live(console=self._console, auto_refresh=False, transient=True) as display:
             yield partial(display.update, refresh=True)
+
+    @contextmanager
+    def working(self, message: str) -> Iterator[None]:
+        with self._console.status(Text(message, style="muted"), spinner_style="accent"):
+            yield
 
     def info(self, message: str) -> None:
         self._show_message("accent", "›", message)

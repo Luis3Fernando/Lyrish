@@ -37,11 +37,12 @@ lyrish/
 │   │   └── adapters/          #     Lector con mutagen
 │   └── lyrics/                #   Letras
 │       ├── models.py          #     LyricLine, LyricPosition
-│       ├── interfaces.py      #     Contrato LyricsSource
+│       ├── interfaces.py      #     Contratos LyricsSource, LyricsStore, JsonHttpClient
 │       ├── service.py         #     Prueba las fuentes en orden
-│       ├── lrc_parser.py      #     Formato .lrc
+│       ├── lrc_parser.py      #     Formato .lrc (leer y escribir)
 │       ├── lyric_timeline.py  #     Qué línea suena en cada momento
-│       └── adapters/          #     Fuentes (.lrc junto al audio, letra incrustada)
+│       ├── lrclib_search.py   #     Qué preguntar a LRCLIB y qué resultado elegir
+│       └── adapters/          #     Fuentes: .lrc local, incrustada, biblioteca, LRCLIB
 └── cli/                       # Terminal interactiva
     ├── shell.py               #   Bucle del prompt
     ├── dispatcher.py          #   Comando o canción
@@ -57,8 +58,10 @@ Cada módulo usa los mismos nombres de archivo: `models.py`, `interfaces.py`,
 **Regla:** `cli/` puede usar `modules/`, pero ningún módulo usa `cli/`.
 Así la lógica (reproducir, buscar letras) no depende de la terminal.
 
-Próximas piezas: más fuentes de letras en `lyrics/` (biblioteca y LRCLIB) y
-`library/` (historial y configuración).
+Las letras encontradas en LRCLIB se guardan en `%APPDATA%\Lyrish\lyrics` y
+funcionan sin internet la próxima vez.
+
+Próxima pieza: `library/` (carpetas guardadas, historial y configuración).
 
 ## Pruebas
 

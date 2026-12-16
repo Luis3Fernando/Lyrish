@@ -1,5 +1,7 @@
 """Punto de composición: crea las piezas de la app y las conecta."""
+import os
 import time
+from pathlib import Path
 
 from rich.console import Console
 
@@ -11,17 +13,26 @@ from lyrish.cli.song_player import SongPlayer
 from lyrish.cli.terminal import Terminal
 from lyrish.cli.themes.catalog import DEFAULT_THEME
 from lyrish.modules.lyrics.adapters.embedded_lyrics_source import EmbeddedLyricsSource
+from lyrish.modules.lyrics.adapters.file_lyrics_library import FileLyricsLibrary
 from lyrish.modules.lyrics.adapters.local_lrc_source import LocalLrcSource
+from lyrish.modules.lyrics.adapters.lrclib_source import LrclibSource
+from lyrish.modules.lyrics.adapters.urllib_json_client import UrllibJsonClient
+from lyrish.modules.lyrics.saving_lyrics_source import SavingLyricsSource
 from lyrish.modules.lyrics.service import LyricsService
 from lyrish.modules.playback.adapters.pygame_player import PygamePlayer
 from lyrish.modules.playback.playback_clock import PlaybackClock
 from lyrish.modules.songs.adapters.mutagen_song_reader import MutagenSongReader
 
+APP_FOLDER_NAME = "Lyrish"
+LYRICS_FOLDER_NAME = "lyrics"
+WINDOWS_DATA_VARIABLE = "APPDATA"
+FALLBACK_DATA_FOLDER = ".config"
+
 
 def main() -> None:
     song_player = SongPlayer(
         player=PygamePlayer(PlaybackClock(time.monotonic)),
-        lyrics=LyricsService([LocalLrcSource(), EmbeddedLyricsSource()]),
+        lyrics=_lyrics_service(_user_data_folder() / LYRICS_FOLDER_NAME),
         wait=time.sleep,
     )
     session = Session(
@@ -31,3 +42,19 @@ def main() -> None:
         song_player=song_player,
     )
     run_shell(session)
+
+
+def _lyrics_service(library_folder: Path) -> LyricsService:
+    library = FileLyricsLibrary(library_folder)
+    return LyricsService([
+        LocalLrcSource(),
+        EmbeddedLyricsSource(),
+        library,
+        SavingLyricsSource(LrclibSource(UrllibJsonClient()), library),
+    ])
+
+
+def _user_data_folder() -> Path:
+    windows_data = os.environ.get(WINDOWS_DATA_VARIABLE)
+    base_folder = Path(windows_data) if windows_data else Path.home() / FALLBACK_DATA_FOLDER
+    return base_folder / APP_FOLDER_NAME

@@ -61,13 +61,20 @@ lyrish/
 │   │       └── mutagen_song_reader.py
 │   └── lyrics/
 │       ├── models.py          #   LyricLine, LyricPosition
-│       ├── interfaces.py      #   LyricsSource protocol
+│       ├── interfaces.py      #   LyricsSource, LyricsStore, JsonHttpClient protocols
 │       ├── service.py         #   Tries the sources in order
-│       ├── lrc_parser.py      #   LRC format
+│       ├── lrc_parser.py      #   LRC format (read and write)
 │       ├── lyric_timeline.py  #   Which line is playing at a given time
+│       ├── lyrics_file_name.py      #   File name of a song's lyrics in the library
+│       ├── lrclib_search.py         #   What to ask LRCLIB and which result to keep
+│       ├── saving_lyrics_source.py  #   Wraps a source and saves what it finds
 │       └── adapters/
+│           ├── lrc_file.py              # Reads a .lrc file from disk
 │           ├── local_lrc_source.py
-│           └── embedded_lyrics_source.py
+│           ├── embedded_lyrics_source.py
+│           ├── file_lyrics_library.py   # Lyrics library in the user's config directory
+│           ├── lrclib_source.py
+│           └── urllib_json_client.py
 └── cli/                       # Presentation layer: the interactive terminal
     ├── shell.py               #   Prompt loop
     ├── dispatcher.py          #   Routes input to a command or to a song

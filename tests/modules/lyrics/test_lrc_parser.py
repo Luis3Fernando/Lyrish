@@ -1,7 +1,7 @@
 """Tests de la lectura del formato LRC."""
 from pathlib import Path
 
-from lyrish.modules.lyrics.lrc_parser import decode_lrc, parse_lrc
+from lyrish.modules.lyrics.lrc_parser import decode_lrc, format_lrc, parse_lrc
 from lyrish.modules.lyrics.models import LyricLine
 
 FIXTURES = Path(__file__).parents[2] / "fixtures"
@@ -56,3 +56,12 @@ def test_sample_fixture_is_sorted() -> None:
     lines = parse_lrc(decode_lrc((FIXTURES / "sample.lrc").read_bytes()))
     assert lines
     assert all(a.start_seconds <= b.start_seconds for a, b in zip(lines, lines[1:]))
+
+
+def test_format_writes_minutes_seconds_and_centiseconds() -> None:
+    assert format_lrc([LyricLine(65.5, "Uno"), LyricLine(0.0, "")]) == "[01:05.50]Uno\n[00:00.00]\n"
+
+
+def test_format_then_parse_keeps_lines() -> None:
+    lines = [LyricLine(1.25, "Hola"), LyricLine(62.0, "Mundo")]
+    assert parse_lrc(format_lrc(lines)) == lines

@@ -21,8 +21,9 @@ class SongPlayer:
         self._wait = wait
 
     def play(self, terminal: Terminal, song: Song) -> None:
-        lines = self._lyrics.find_lyrics(song)
         try:
+            with terminal.working(f"Buscando la letra de {song.name}…"):
+                lines = self._lyrics.find_lyrics(song)
             self._player.play(song.path)
             with terminal.live() as show:
                 self._follow_until_finished(show, song, lines)

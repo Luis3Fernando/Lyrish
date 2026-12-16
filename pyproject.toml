@@ -17,6 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest"]
+build = ["pyinstaller"]
 
 [project.scripts]
 lyrish = "lyrish.app:main"

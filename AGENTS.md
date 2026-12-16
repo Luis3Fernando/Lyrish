@@ -38,6 +38,7 @@ The goal: **any local song plays, and its lyrics show up in real time.**
 - `rich` and `prompt_toolkit` for the terminal UI, `pygame` for playback, `mutagen` for audio tags
 - Run: `python -m lyrish` (or `lyrish` after `pip install -r requirements.txt`)
 - Test: `pytest`
+- Build the standalone `dist\Lyrish.exe`: `.\build.ps1` (PyInstaller, from the `build` extra)
 
 ## Structure
 

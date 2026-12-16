@@ -21,6 +21,17 @@ Pega la ruta de una canción o escribe `/ayuda` para ver los comandos.
 - `/menu` lista tu biblioteca (las recientes primero, marcadas con ↺); `/menu búsqueda` filtra.
   Escribe el número de la canción para reproducirla.
 
+## Crear el ejecutable
+
+```powershell
+.\build.ps1
+```
+
+Genera `dist\Lyrish.exe`: un solo archivo que funciona con doble clic en cualquier
+Windows, sin instalar Python. Hay que volver a ejecutar `build.ps1` después de cada
+cambio en el código. Si PowerShell bloquea el script:
+`powershell -ExecutionPolicy Bypass -File .\build.ps1`.
+
 ## Arquitectura
 
 Estilo NestJS: cada funcionalidad es un **módulo** en `modules/`, la terminal es la

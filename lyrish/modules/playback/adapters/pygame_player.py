@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 
+from lyrish.modules.playback.interfaces import PlaybackError
 from lyrish.modules.playback.playback_clock import PlaybackClock
 
 PYGAME_WELCOME_MESSAGE_VARIABLE = "PYGAME_HIDE_SUPPORT_PROMPT"
@@ -16,8 +17,11 @@ class PygamePlayer:
         self._clock = clock
 
     def play(self, path: Path) -> None:
-        pygame.mixer.music.load(str(path))
-        pygame.mixer.music.play()
+        try:
+            pygame.mixer.music.load(str(path))
+            pygame.mixer.music.play()
+        except pygame.error as error:
+            raise PlaybackError(str(error)) from error
         self._clock.start()
 
     def stop(self) -> None:

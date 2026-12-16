@@ -3,6 +3,10 @@ from pathlib import Path
 from typing import Protocol
 
 
+class PlaybackError(Exception):
+    pass
+
+
 class Player(Protocol):
     def play(self, path: Path) -> None: ...
 

@@ -40,6 +40,7 @@ lyrish/
 └── cli/                       # Terminal interactiva
     ├── shell.py               #   Bucle del prompt
     ├── dispatcher.py          #   Comando o canción
+    ├── song_player.py         #   Reproduce con la letra en vivo
     ├── commands/              #   Un archivo por comando (/ayuda, /tema, ...)
     ├── views/                 #   Lo que se dibuja
     └── themes/                #   Paletas de color

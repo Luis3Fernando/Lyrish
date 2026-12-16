@@ -1,9 +1,16 @@
 """Consola de la app: dibuja vistas y mensajes con el tema activo."""
+from contextlib import contextmanager
+from functools import partial
+from typing import Callable, Iterator
+
 from rich.console import Console, RenderableType
+from rich.live import Live
 from rich.markup import escape
 
 from lyrish.cli.themes.models import ColorTheme
 from lyrish.cli.views.layout import INDENT
+
+LiveUpdate = Callable[[RenderableType], None]
 
 
 class Terminal:
@@ -30,6 +37,11 @@ class Terminal:
 
     def clear(self) -> None:
         self._console.clear()
+
+    @contextmanager
+    def live(self) -> Iterator[LiveUpdate]:
+        with Live(console=self._console, auto_refresh=False, transient=True) as display:
+            yield partial(display.update, refresh=True)
 
     def info(self, message: str) -> None:
         self._show_message("accent", "›", message)

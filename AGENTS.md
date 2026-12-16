@@ -65,6 +65,7 @@ lyrish/
     ├── shell.py               #   Prompt loop
     ├── dispatcher.py          #   Routes input to a command or to a song
     ├── song_opener.py         #   Opens a song from a pasted path
+    ├── song_player.py         #   Plays a song with live lyrics until it ends or Ctrl+C
     ├── completer.py           #   Autocomplete
     ├── session.py             #   Session state
     ├── terminal.py            #   Prints views and messages with the active theme
@@ -157,6 +158,7 @@ Every module in `modules/` uses the same file names, so any module reads the sam
 ## Tests
 
 - `pytest`. The `tests/` tree mirrors `lyrish/`, and each test file is named after the file it tests: `lyrish/modules/lyrics/lrc_parser.py` → `tests/modules/lyrics/test_lrc_parser.py`. Test file names are unique across the whole tree.
+- Fakes that replace adapters (for example `FakePlayer`) live in `tests/fakes.py`.
 - Shared fixtures live in `tests/conftest.py` (for example a `session` whose terminal output is captured). Fixture files are read with paths relative to the test file, never to the working directory.
 - Adapters are replaced with fakes in tests (for example a fake clock); tests never touch audio, the network or the user's config directory.
 - Pure logic (parsing, lyrics lookup order, library scanning) must be tested.

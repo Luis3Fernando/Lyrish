@@ -4,6 +4,7 @@ from pathlib import Path
 
 from lyrish.cli.dispatcher import handle_input
 from lyrish.cli.session import Session
+from tests.fakes import FakePlayer
 
 
 def test_empty_input_does_nothing(session: Session, output: StringIO) -> None:
@@ -49,8 +50,8 @@ def test_unsupported_format_warns(session: Session, output: StringIO, tmp_path: 
     assert "Formato no soportado" in output.getvalue()
 
 
-def test_quoted_audio_path_is_detected(session: Session, output: StringIO, tmp_path: Path) -> None:
+def test_quoted_audio_path_is_played(session: Session, player: FakePlayer, tmp_path: Path) -> None:
     song = tmp_path / "song.mp3"
     song.write_bytes(b"")
     handle_input(session, f'"{song}"')
-    assert "Canción detectada" in output.getvalue()
+    assert player.played == [song.resolve()]

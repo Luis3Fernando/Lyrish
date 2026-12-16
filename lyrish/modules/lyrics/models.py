@@ -16,6 +16,10 @@ class Song:
     artist: str | None = None
     duration_seconds: float | None = None
 
+    @property
+    def name(self) -> str:
+        return self.title or self.path.stem
+
 
 @dataclass(frozen=True)
 class LyricPosition:

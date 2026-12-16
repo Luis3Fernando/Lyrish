@@ -7,7 +7,7 @@ $python = if (Test-Path $environmentPython) { $environmentPython } else { "pytho
 & $python -m pip install --quiet -e ".[build]"
 if ($LASTEXITCODE -ne 0) { throw "No se pudieron instalar las dependencias de compilación." }
 
-& $python -m PyInstaller --noconfirm --clean --onefile --console --name Lyrish lyrish/__main__.py
+& $python -m PyInstaller --noconfirm --clean --onefile --console --name Lyrish --icon assets/logo.png lyrish/__main__.py
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller no pudo crear el ejecutable." }
 
 Write-Host ""

@@ -59,6 +59,14 @@ lyrish/
 │   │   ├── tag_fields.py      #   Finds a text field in ID3, Vorbis or MP4 tags
 │   │   └── adapters/
 │   │       └── mutagen_song_reader.py
+│   ├── library/
+│   │   ├── models.py          #   LibraryState (folders, songs, history), LibraryEntry
+│   │   ├── interfaces.py      #   LibraryStore, SongScanner protocols
+│   │   ├── service.py         #   Saves folders and played songs, searches the library
+│   │   ├── song_search.py     #   Word search ignoring case and accents
+│   │   └── adapters/
+│   │       ├── json_library_store.py     # library.json in the user's config directory
+│   │       └── filesystem_song_scanner.py
 │   └── lyrics/
 │       ├── models.py          #   LyricLine, LyricPosition
 │       ├── interfaces.py      #   LyricsSource, LyricsStore, JsonHttpClient protocols
@@ -78,7 +86,8 @@ lyrish/
 └── cli/                       # Presentation layer: the interactive terminal
     ├── shell.py               #   Prompt loop
     ├── dispatcher.py          #   Routes input to a command or to a song
-    ├── song_opener.py         #   Opens a song from a pasted path
+    ├── song_opener.py         #   Opens a song from a pasted path and remembers it
+    ├── user_path.py           #   Turns a pasted path (with or without quotes) into a Path
     ├── song_player.py         #   Plays a song with live lyrics until it ends or Ctrl+C
     ├── completer.py           #   Autocomplete
     ├── session.py             #   Session state

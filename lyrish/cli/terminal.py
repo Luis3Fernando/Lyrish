@@ -12,12 +12,14 @@ from lyrish.cli.themes.models import ColorTheme
 from lyrish.cli.views.layout import INDENT
 
 LiveUpdate = Callable[[RenderableType], None]
+ReadLine = Callable[[], str]
 
 
 class Terminal:
-    def __init__(self, console: Console, theme: ColorTheme) -> None:
+    def __init__(self, console: Console, theme: ColorTheme, read_line: ReadLine) -> None:
         self._console = console
         self._theme = theme
+        self._read_line = read_line
         console.push_theme(theme.to_rich_theme())
 
     @property
@@ -48,6 +50,13 @@ class Terminal:
     def working(self, message: str) -> Iterator[None]:
         with self._console.status(Text(message, style="muted"), spinner_style="accent"):
             yield
+
+    def ask(self, question: str) -> str:
+        self._console.print(f"{INDENT}[accent]?[/accent] [text]{escape(question)}[/text] ", end="")
+        try:
+            return self._read_line().strip()
+        except EOFError:
+            return ""
 
     def info(self, message: str) -> None:
         self._show_message("accent", "›", message)

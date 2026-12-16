@@ -12,6 +12,9 @@ from lyrish.cli.shell import run_shell
 from lyrish.cli.song_player import SongPlayer
 from lyrish.cli.terminal import Terminal
 from lyrish.cli.themes.catalog import DEFAULT_THEME
+from lyrish.modules.library.adapters.filesystem_song_scanner import FileSystemSongScanner
+from lyrish.modules.library.adapters.json_library_store import JsonLibraryStore
+from lyrish.modules.library.service import LibraryService
 from lyrish.modules.lyrics.adapters.embedded_lyrics_source import EmbeddedLyricsSource
 from lyrish.modules.lyrics.adapters.file_lyrics_library import FileLyricsLibrary
 from lyrish.modules.lyrics.adapters.local_lrc_source import LocalLrcSource
@@ -20,24 +23,31 @@ from lyrish.modules.lyrics.adapters.urllib_json_client import UrllibJsonClient
 from lyrish.modules.lyrics.saving_lyrics_source import SavingLyricsSource
 from lyrish.modules.lyrics.service import LyricsService
 from lyrish.modules.playback.adapters.pygame_player import PygamePlayer
+from lyrish.modules.playback.audio_formats import is_supported_audio
 from lyrish.modules.playback.playback_clock import PlaybackClock
 from lyrish.modules.songs.adapters.mutagen_song_reader import MutagenSongReader
 
 APP_FOLDER_NAME = "Lyrish"
 LYRICS_FOLDER_NAME = "lyrics"
+LIBRARY_FILE_NAME = "library.json"
 WINDOWS_DATA_VARIABLE = "APPDATA"
 FALLBACK_DATA_FOLDER = ".config"
 
 
 def main() -> None:
+    data_folder = _user_data_folder()
     song_player = SongPlayer(
         player=PygamePlayer(PlaybackClock(time.monotonic)),
-        lyrics=_lyrics_service(_user_data_folder() / LYRICS_FOLDER_NAME),
+        lyrics=_lyrics_service(data_folder / LYRICS_FOLDER_NAME),
         wait=time.sleep,
     )
     session = Session(
-        terminal=Terminal(Console(), DEFAULT_THEME),
+        terminal=Terminal(Console(), DEFAULT_THEME, input),
         commands=CommandRegistry(COMMANDS),
+        library=LibraryService(
+            JsonLibraryStore(data_folder / LIBRARY_FILE_NAME),
+            FileSystemSongScanner(is_supported_audio),
+        ),
         song_reader=MutagenSongReader(),
         song_player=song_player,
     )

@@ -16,6 +16,10 @@ lyrish            # o, sin instalar: python -m lyrish
 
 Pega la ruta de una canción o escribe `/ayuda` para ver los comandos.
 
+- `/carpeta C:\Users\tu\Music` guarda una carpeta; Lyrish encuentra las canciones de sus subcarpetas.
+- `/menu` lista tu biblioteca (las recientes primero, marcadas con ↺); `/menu búsqueda` filtra.
+  Escribe el número de la canción para reproducirla.
+
 ## Arquitectura
 
 Estilo NestJS: cada funcionalidad es un **módulo** en `modules/`, la terminal es la
@@ -35,6 +39,10 @@ lyrish/
 │   │   ├── interfaces.py      #     Contrato SongReader
 │   │   ├── tag_fields.py      #     Campos de texto en ID3, Vorbis o MP4
 │   │   └── adapters/          #     Lector con mutagen
+│   ├── library/               #   Biblioteca: carpetas, canciones e historial
+│   │   ├── service.py         #     Guarda y busca
+│   │   ├── song_search.py     #     Búsqueda sin mayúsculas ni tildes
+│   │   └── adapters/          #     library.json y recorrido de carpetas
 │   └── lyrics/                #   Letras
 │       ├── models.py          #     LyricLine, LyricPosition
 │       ├── interfaces.py      #     Contratos LyricsSource, LyricsStore, JsonHttpClient
@@ -58,10 +66,9 @@ Cada módulo usa los mismos nombres de archivo: `models.py`, `interfaces.py`,
 **Regla:** `cli/` puede usar `modules/`, pero ningún módulo usa `cli/`.
 Así la lógica (reproducir, buscar letras) no depende de la terminal.
 
-Las letras encontradas en LRCLIB se guardan en `%APPDATA%\Lyrish\lyrics` y
-funcionan sin internet la próxima vez.
-
-Próxima pieza: `library/` (carpetas guardadas, historial y configuración).
+Los datos del usuario viven en `%APPDATA%\Lyrish`: `library.json` (carpetas,
+canciones e historial) y `lyrics\` (letras encontradas en LRCLIB, para usarlas
+sin internet la próxima vez).
 
 ## Pruebas
 

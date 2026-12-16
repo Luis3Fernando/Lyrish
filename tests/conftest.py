@@ -1,4 +1,4 @@
-"""Piezas compartidas por los tests: una sesión con la salida capturada y un reproductor falso."""
+"""Piezas compartidas por los tests: una sesión con la salida capturada y adaptadores falsos."""
 from io import StringIO
 
 import pytest
@@ -10,8 +10,16 @@ from lyrish.cli.session import Session
 from lyrish.cli.song_player import SongPlayer
 from lyrish.cli.terminal import Terminal
 from lyrish.cli.themes.catalog import DEFAULT_THEME
+from lyrish.modules.library.service import LibraryService
 from lyrish.modules.lyrics.service import LyricsService
-from tests.fakes import FakePlayer, PathOnlySongReader, skip_wait
+from tests.fakes import (
+    FakePlayer,
+    FakeSongScanner,
+    InMemoryLibraryStore,
+    PathOnlySongReader,
+    ScriptedKeyboard,
+    skip_wait,
+)
 
 TEST_CONSOLE_WIDTH = 120
 
@@ -27,11 +35,33 @@ def player() -> FakePlayer:
 
 
 @pytest.fixture
-def session(output: StringIO, player: FakePlayer) -> Session:
+def keyboard() -> ScriptedKeyboard:
+    return ScriptedKeyboard()
+
+
+@pytest.fixture
+def library_store() -> InMemoryLibraryStore:
+    return InMemoryLibraryStore()
+
+
+@pytest.fixture
+def scanner() -> FakeSongScanner:
+    return FakeSongScanner()
+
+
+@pytest.fixture
+def session(
+    output: StringIO,
+    player: FakePlayer,
+    keyboard: ScriptedKeyboard,
+    library_store: InMemoryLibraryStore,
+    scanner: FakeSongScanner,
+) -> Session:
     console = Console(file=output, width=TEST_CONSOLE_WIDTH, color_system=None)
     return Session(
-        terminal=Terminal(console, DEFAULT_THEME),
+        terminal=Terminal(console, DEFAULT_THEME, keyboard),
         commands=CommandRegistry(COMMANDS),
+        library=LibraryService(library_store, scanner),
         song_reader=PathOnlySongReader(),
         song_player=SongPlayer(player, LyricsService([]), skip_wait),
     )

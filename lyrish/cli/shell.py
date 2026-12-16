@@ -25,9 +25,17 @@ def run_shell(session: Session) -> None:
             continue
         except EOFError:
             break
-        handle_input(session, text)
+        _handle_without_closing(session, text)
 
     session.terminal.show(render_farewell())
+
+
+def _handle_without_closing(session: Session, text: str) -> None:
+    try:
+        handle_input(session, text)
+    except KeyboardInterrupt:
+        session.terminal.show("")
+        session.terminal.info("Cancelado.")
 
 
 def _prompt_message(theme: ColorTheme) -> FormattedText:

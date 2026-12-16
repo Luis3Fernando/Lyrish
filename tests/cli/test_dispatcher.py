@@ -55,3 +55,10 @@ def test_quoted_audio_path_is_played(session: Session, player: FakePlayer, tmp_p
     song.write_bytes(b"")
     handle_input(session, f'"{song}"')
     assert player.played == [song.resolve()]
+
+
+def test_played_song_is_remembered(session: Session, tmp_path: Path) -> None:
+    song = tmp_path / "song.mp3"
+    song.write_bytes(b"")
+    handle_input(session, str(song))
+    assert [entry.path for entry in session.library.search("")] == [song.resolve()]

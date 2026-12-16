@@ -1,7 +1,8 @@
-"""Dobles de prueba que reemplazan a los adaptadores: reproductor, lector, biblioteca, carpetas y teclado falsos."""
+"""Dobles de prueba que reemplazan a los adaptadores: reproductor, lector, biblioteca, configuración, documentos, carpetas y teclado falsos."""
 from pathlib import Path
 
 from lyrish.modules.library.models import LibraryState
+from lyrish.modules.settings.models import Settings
 from lyrish.modules.songs.models import Song
 
 
@@ -70,3 +71,25 @@ class ScriptedKeyboard:
         if not self.answers:
             raise EOFError
         return self.answers.pop(0)
+
+
+class InMemorySettingsStore:
+    def __init__(self) -> None:
+        self.settings = Settings()
+
+    def load(self) -> Settings:
+        return self.settings
+
+    def save(self, settings: Settings) -> None:
+        self.settings = settings
+
+
+class InMemoryDocument:
+    def __init__(self, data: object | None = None) -> None:
+        self.data = data
+
+    def read(self) -> object | None:
+        return self.data
+
+    def write(self, data: object) -> None:
+        self.data = data

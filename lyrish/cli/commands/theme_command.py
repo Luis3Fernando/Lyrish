@@ -1,4 +1,6 @@
-"""Comando /tema: lista los temas de color o cambia al indicado."""
+"""Comando /tema: lista los temas de color o cambia al indicado y lo recuerda para la próxima vez."""
+from dataclasses import replace
+
 from lyrish.cli.commands.clear_command import show_welcome
 from lyrish.cli.commands.command import ArgumentSuggestion, Command
 from lyrish.cli.session import Session
@@ -19,6 +21,7 @@ def _change_theme(session: Session, arguments: str) -> None:
         return
 
     terminal.change_theme(theme)
+    session.settings.save(replace(session.settings.load(), theme=theme.name))
     show_welcome(session)
     terminal.success(f"Tema '{theme.name}' activado.")
 

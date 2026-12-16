@@ -61,3 +61,7 @@ DEFAULT_THEME = THEMES[0]
 
 def find_theme(name: str) -> ColorTheme | None:
     return next((theme for theme in THEMES if theme.name == name.lower()), None)
+
+
+def theme_or_default(name: str | None) -> ColorTheme:
+    return (find_theme(name) if name else None) or DEFAULT_THEME

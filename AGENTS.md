@@ -65,8 +65,17 @@ lyrish/
 │   │   ├── service.py         #   Saves folders and played songs, searches the library
 │   │   ├── song_search.py     #   Word search ignoring case and accents
 │   │   └── adapters/
-│   │       ├── json_library_store.py     # library.json in the user's config directory
+│   │       ├── document_library_store.py # Library state as a JSON document
 │   │       └── filesystem_song_scanner.py
+│   ├── settings/
+│   │   ├── models.py          #   Settings (chosen theme)
+│   │   ├── interfaces.py      #   SettingsStore protocol
+│   │   └── adapters/
+│   │       └── document_settings_store.py
+│   ├── storage/
+│   │   ├── interfaces.py      #   JsonDocument protocol
+│   │   └── adapters/
+│   │       └── json_file.py   #   JSON file in the user's config directory
 │   └── lyrics/
 │       ├── models.py          #   LyricLine, LyricPosition
 │       ├── interfaces.py      #   LyricsSource, LyricsStore, JsonHttpClient protocols

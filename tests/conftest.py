@@ -16,6 +16,7 @@ from tests.fakes import (
     FakePlayer,
     FakeSongScanner,
     InMemoryLibraryStore,
+    InMemorySettingsStore,
     PathOnlySongReader,
     ScriptedKeyboard,
     skip_wait,
@@ -50,18 +51,25 @@ def scanner() -> FakeSongScanner:
 
 
 @pytest.fixture
+def settings_store() -> InMemorySettingsStore:
+    return InMemorySettingsStore()
+
+
+@pytest.fixture
 def session(
     output: StringIO,
     player: FakePlayer,
     keyboard: ScriptedKeyboard,
     library_store: InMemoryLibraryStore,
     scanner: FakeSongScanner,
+    settings_store: InMemorySettingsStore,
 ) -> Session:
     console = Console(file=output, width=TEST_CONSOLE_WIDTH, color_system=None)
     return Session(
         terminal=Terminal(console, DEFAULT_THEME, keyboard),
         commands=CommandRegistry(COMMANDS),
         library=LibraryService(library_store, scanner),
+        settings=settings_store,
         song_reader=PathOnlySongReader(),
         song_player=SongPlayer(player, LyricsService([]), skip_wait),
     )

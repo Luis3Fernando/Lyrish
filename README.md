@@ -43,6 +43,8 @@ lyrish/
 │   │   ├── service.py         #     Guarda y busca
 │   │   ├── song_search.py     #     Búsqueda sin mayúsculas ni tildes
 │   │   └── adapters/          #     library.json y recorrido de carpetas
+│   ├── settings/              #   Configuración (tema elegido)
+│   ├── storage/               #   Documentos JSON en la carpeta de datos
 │   └── lyrics/                #   Letras
 │       ├── models.py          #     LyricLine, LyricPosition
 │       ├── interfaces.py      #     Contratos LyricsSource, LyricsStore, JsonHttpClient
@@ -67,7 +69,7 @@ Cada módulo usa los mismos nombres de archivo: `models.py`, `interfaces.py`,
 Así la lógica (reproducir, buscar letras) no depende de la terminal.
 
 Los datos del usuario viven en `%APPDATA%\Lyrish`: `library.json` (carpetas,
-canciones e historial) y `lyrics\` (letras encontradas en LRCLIB, para usarlas
+canciones e historial), `settings.json` (tema elegido) y `lyrics\` (letras encontradas en LRCLIB, para usarlas
 sin internet la próxima vez).
 
 ## Pruebas

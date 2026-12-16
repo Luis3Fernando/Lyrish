@@ -54,8 +54,13 @@ lyrish/
 │   │   └── adapters/
 │   │       └── pygame_player.py
 │   └── lyrics/
-│       ├── models.py          #   LyricLine
-│       └── lrc_parser.py      #   LRC format
+│       ├── models.py          #   LyricLine, Song, LyricPosition
+│       ├── interfaces.py      #   LyricsSource protocol
+│       ├── service.py         #   Tries the sources in order
+│       ├── lrc_parser.py      #   LRC format
+│       ├── lyric_timeline.py  #   Which line is playing at a given time
+│       └── adapters/
+│           └── local_lrc_source.py
 └── cli/                       # Presentation layer: the interactive terminal
     ├── shell.py               #   Prompt loop
     ├── dispatcher.py          #   Routes input to a command or to a song

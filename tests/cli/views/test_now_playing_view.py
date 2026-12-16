@@ -5,7 +5,8 @@ from rich.console import Console, RenderableType
 
 from lyrish.cli.themes.catalog import DEFAULT_THEME
 from lyrish.cli.views.now_playing_view import format_clock, render_now_playing
-from lyrish.modules.lyrics.models import LyricLine, LyricPosition, Song
+from lyrish.modules.lyrics.models import LyricLine, LyricPosition
+from lyrish.modules.songs.models import Song
 
 CONSOLE_WIDTH = 80
 SONG = Song(Path("cancion.mp3"))
@@ -35,6 +36,13 @@ def test_without_lyrics_says_so() -> None:
 def test_known_duration_shows_total() -> None:
     song = Song(Path("cancion.mp3"), duration_seconds=180.0)
     assert "1:00 / 3:00" in _text_of(render_now_playing(song, None, 60.0))
+
+
+def test_shows_artist_when_known() -> None:
+    song = Song(Path("cancion.mp3"), title="Título", artist="Artista")
+    shown = _text_of(render_now_playing(song, None, 0.0))
+    assert "Título" in shown
+    assert "Artista" in shown
 
 
 def test_unknown_duration_shows_only_elapsed() -> None:

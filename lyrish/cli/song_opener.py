@@ -2,7 +2,6 @@
 from pathlib import Path
 
 from lyrish.cli.session import Session
-from lyrish.modules.lyrics.models import Song
 from lyrish.modules.playback.audio_formats import SUPPORTED_AUDIO_EXTENSIONS, is_supported_audio
 
 QUOTE_CHARACTERS = "\"'"
@@ -16,4 +15,5 @@ def open_song(session: Session, raw_path: str) -> None:
     if not is_supported_audio(path):
         session.terminal.warning(f"Formato no soportado. Usa: {', '.join(SUPPORTED_AUDIO_EXTENSIONS)}")
         return
-    session.song_player.play(session.terminal, Song(path.resolve()))
+    song = session.song_reader.read(path.resolve())
+    session.song_player.play(session.terminal, song)

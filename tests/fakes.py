@@ -1,5 +1,7 @@
-"""Dobles de prueba que reemplazan a los adaptadores: un reproductor y una espera falsos."""
+"""Dobles de prueba que reemplazan a los adaptadores: lector de canciones, reproductor y espera falsos."""
 from pathlib import Path
+
+from lyrish.modules.songs.models import Song
 
 
 class FakePlayer:
@@ -33,3 +35,8 @@ class FakePlayer:
 
 def skip_wait(seconds: float) -> None:
     return None
+
+
+class PathOnlySongReader:
+    def read(self, path: Path) -> Song:
+        return Song(path)

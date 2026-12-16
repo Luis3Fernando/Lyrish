@@ -1,7 +1,7 @@
-"""Tests de los modelos del módulo de letras."""
+"""Tests de los modelos del módulo de canciones."""
 from pathlib import Path
 
-from lyrish.modules.lyrics.models import Song
+from lyrish.modules.songs.models import Song
 
 
 def test_song_name_prefers_title() -> None:

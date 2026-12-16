@@ -2,7 +2,8 @@
 from typing import Iterable
 
 from lyrish.modules.lyrics.interfaces import LyricsSource
-from lyrish.modules.lyrics.models import LyricLine, Song
+from lyrish.modules.lyrics.models import LyricLine
+from lyrish.modules.songs.models import Song
 
 
 class LyricsService:

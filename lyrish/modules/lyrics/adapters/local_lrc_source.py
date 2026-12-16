@@ -1,6 +1,7 @@
 """Fuente de letras: el archivo .lrc con el mismo nombre que la canción, en su misma carpeta."""
 from lyrish.modules.lyrics.lrc_parser import decode_lrc, parse_lrc
-from lyrish.modules.lyrics.models import LyricLine, Song
+from lyrish.modules.lyrics.models import LyricLine
+from lyrish.modules.songs.models import Song
 
 LRC_EXTENSION = ".lrc"
 

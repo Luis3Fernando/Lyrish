@@ -7,9 +7,10 @@ from rich.console import Console
 from lyrish.cli.song_player import SongPlayer
 from lyrish.cli.terminal import Terminal
 from lyrish.cli.themes.catalog import DEFAULT_THEME
-from lyrish.modules.lyrics.models import LyricLine, Song
+from lyrish.modules.lyrics.models import LyricLine
 from lyrish.modules.lyrics.service import LyricsService
 from lyrish.modules.playback.interfaces import PlaybackError
+from lyrish.modules.songs.models import Song
 from tests.fakes import FakePlayer, skip_wait
 
 SONG = Song(Path("cancion.mp3"))

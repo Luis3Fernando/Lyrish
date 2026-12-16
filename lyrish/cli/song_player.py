@@ -4,9 +4,10 @@ from typing import Callable
 from lyrish.cli.terminal import LiveUpdate, Terminal
 from lyrish.cli.views.now_playing_view import render_now_playing
 from lyrish.modules.lyrics.lyric_timeline import locate_line
-from lyrish.modules.lyrics.models import LyricLine, LyricPosition, Song
+from lyrish.modules.lyrics.models import LyricLine, LyricPosition
 from lyrish.modules.lyrics.service import LyricsService
 from lyrish.modules.playback.interfaces import PlaybackError, Player
+from lyrish.modules.songs.models import Song
 
 FRAME_SECONDS = 0.1
 

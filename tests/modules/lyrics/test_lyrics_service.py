@@ -1,8 +1,9 @@
 """Tests del orden de búsqueda de letras."""
 from pathlib import Path
 
-from lyrish.modules.lyrics.models import LyricLine, Song
+from lyrish.modules.lyrics.models import LyricLine
 from lyrish.modules.lyrics.service import LyricsService
+from lyrish.modules.songs.models import Song
 
 SONG = Song(Path("cancion.mp3"))
 LYRICS = [LyricLine(1.0, "Hola")]

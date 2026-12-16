@@ -30,13 +30,18 @@ lyrish/
 │   │   ├── interfaces.py      #     Contrato Player
 │   │   ├── playback_clock.py  #     Tiempo transcurrido sin pausas
 │   │   └── adapters/          #     Implementaciones (pygame)
+│   ├── songs/                 #   Canciones y sus etiquetas
+│   │   ├── models.py          #     Song
+│   │   ├── interfaces.py      #     Contrato SongReader
+│   │   ├── tag_fields.py      #     Campos de texto en ID3, Vorbis o MP4
+│   │   └── adapters/          #     Lector con mutagen
 │   └── lyrics/                #   Letras
-│       ├── models.py          #     LyricLine, Song, LyricPosition
+│       ├── models.py          #     LyricLine, LyricPosition
 │       ├── interfaces.py      #     Contrato LyricsSource
 │       ├── service.py         #     Prueba las fuentes en orden
 │       ├── lrc_parser.py      #     Formato .lrc
 │       ├── lyric_timeline.py  #     Qué línea suena en cada momento
-│       └── adapters/          #     Fuentes (.lrc junto al audio)
+│       └── adapters/          #     Fuentes (.lrc junto al audio, letra incrustada)
 └── cli/                       # Terminal interactiva
     ├── shell.py               #   Bucle del prompt
     ├── dispatcher.py          #   Comando o canción
@@ -52,8 +57,8 @@ Cada módulo usa los mismos nombres de archivo: `models.py`, `interfaces.py`,
 **Regla:** `cli/` puede usar `modules/`, pero ningún módulo usa `cli/`.
 Así la lógica (reproducir, buscar letras) no depende de la terminal.
 
-Próximas piezas: más fuentes de letras en `lyrics/` (letra dentro del mp3,
-biblioteca, LRCLIB) y `library/` (historial y configuración).
+Próximas piezas: más fuentes de letras en `lyrics/` (biblioteca y LRCLIB) y
+`library/` (historial y configuración).
 
 ## Pruebas
 

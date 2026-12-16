@@ -4,7 +4,8 @@ from rich.panel import Panel
 from rich.text import Text
 
 from lyrish.cli.views.layout import framed_panel
-from lyrish.modules.lyrics.models import LyricLine, LyricPosition, Song
+from lyrish.modules.lyrics.models import LyricLine, LyricPosition
+from lyrish.modules.songs.models import Song
 
 TITLE_SYMBOL = "♪"
 WAITING_SYMBOL = "♪"
@@ -18,6 +19,7 @@ CENTER = "center"
 
 def render_now_playing(song: Song, position: LyricPosition | None, elapsed_seconds: float) -> Panel:
     content = Group(
+        _artist(song.artist),
         _lyrics(position),
         Text(),
         _progress(elapsed_seconds, song.duration_seconds),
@@ -29,6 +31,12 @@ def render_now_playing(song: Song, position: LyricPosition | None, elapsed_secon
 def format_clock(seconds: float) -> str:
     minutes, remaining_seconds = divmod(int(seconds), SECONDS_PER_MINUTE)
     return f"{minutes}:{remaining_seconds:02d}"
+
+
+def _artist(artist: str | None) -> RenderableType:
+    if not artist:
+        return Group()
+    return Text(f"{artist}\n", style="accent", justify=CENTER)
 
 
 def _lyrics(position: LyricPosition | None) -> RenderableType:

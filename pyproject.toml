@@ -12,6 +12,7 @@ dependencies = [
     "rich",
     "prompt_toolkit",
     "pygame",
+    "mutagen",
 ]
 
 [project.optional-dependencies]

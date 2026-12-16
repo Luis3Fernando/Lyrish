@@ -2,7 +2,8 @@
 from pathlib import Path
 
 from lyrish.modules.lyrics.adapters.local_lrc_source import LocalLrcSource
-from lyrish.modules.lyrics.models import LyricLine, Song
+from lyrish.modules.lyrics.models import LyricLine
+from lyrish.modules.songs.models import Song
 
 
 def test_reads_lrc_next_to_song(tmp_path: Path) -> None:

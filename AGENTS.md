@@ -35,7 +35,7 @@ The goal: **any local song plays, and its lyrics show up in real time.**
 ## Tech
 
 - Python >= 3.10
-- `rich` and `prompt_toolkit` for the terminal UI, `pygame` for playback
+- `rich` and `prompt_toolkit` for the terminal UI, `pygame` for playback, `mutagen` for audio tags
 - Run: `python -m lyrish` (or `lyrish` after `pip install -r requirements.txt`)
 - Test: `pytest`
 
@@ -53,14 +53,21 @@ lyrish/
 │   │   ├── playback_clock.py  #   Elapsed time without pauses
 │   │   └── adapters/
 │   │       └── pygame_player.py
+│   ├── songs/
+│   │   ├── models.py          #   Song: path, title, artist, duration, embedded lyrics
+│   │   ├── interfaces.py      #   SongReader protocol
+│   │   ├── tag_fields.py      #   Finds a text field in ID3, Vorbis or MP4 tags
+│   │   └── adapters/
+│   │       └── mutagen_song_reader.py
 │   └── lyrics/
-│       ├── models.py          #   LyricLine, Song, LyricPosition
+│       ├── models.py          #   LyricLine, LyricPosition
 │       ├── interfaces.py      #   LyricsSource protocol
 │       ├── service.py         #   Tries the sources in order
 │       ├── lrc_parser.py      #   LRC format
 │       ├── lyric_timeline.py  #   Which line is playing at a given time
 │       └── adapters/
-│           └── local_lrc_source.py
+│           ├── local_lrc_source.py
+│           └── embedded_lyrics_source.py
 └── cli/                       # Presentation layer: the interactive terminal
     ├── shell.py               #   Prompt loop
     ├── dispatcher.py          #   Routes input to a command or to a song

@@ -11,7 +11,7 @@ from lyrish.cli.song_player import SongPlayer
 from lyrish.cli.terminal import Terminal
 from lyrish.cli.themes.catalog import DEFAULT_THEME
 from lyrish.modules.lyrics.service import LyricsService
-from tests.fakes import FakePlayer, skip_wait
+from tests.fakes import FakePlayer, PathOnlySongReader, skip_wait
 
 TEST_CONSOLE_WIDTH = 120
 
@@ -32,5 +32,6 @@ def session(output: StringIO, player: FakePlayer) -> Session:
     return Session(
         terminal=Terminal(console, DEFAULT_THEME),
         commands=CommandRegistry(COMMANDS),
+        song_reader=PathOnlySongReader(),
         song_player=SongPlayer(player, LyricsService([]), skip_wait),
     )

@@ -97,6 +97,7 @@ lyrish/
     ├── dispatcher.py          #   Routes input to a command or to a song
     ├── song_opener.py         #   Opens a song from a pasted path and remembers it
     ├── user_path.py           #   Turns a pasted path (with or without quotes) into a Path
+    ├── number_choice.py       #   Picks an option from a numbered list
     ├── song_player.py         #   Plays a song with live lyrics until it ends or Ctrl+C
     ├── completer.py           #   Autocomplete
     ├── session.py             #   Session state

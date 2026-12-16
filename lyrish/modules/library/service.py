@@ -24,6 +24,10 @@ class LibraryService:
             self._store.save(replace(state, folders=(*state.folders, folder)))
         return len(self._scanner.find_songs(folder))
 
+    def remove_folder(self, folder: Path) -> None:
+        state = self._store.load()
+        self._store.save(replace(state, folders=tuple(saved for saved in state.folders if saved != folder)))
+
     def remember_played(self, song: Path) -> None:
         state = self._store.load()
         history = _unique((song, *state.history))[:HISTORY_LIMIT]

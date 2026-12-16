@@ -52,3 +52,10 @@ def test_search_lists_recent_first_then_saved_then_folders_without_repeats() -> 
 def test_search_filters_by_words() -> None:
     library, _ = _library(LibraryState(folders=(FOLDER,), songs=(LOOSE,)))
     assert library.search("suelta") == (LibraryEntry(LOOSE, False),)
+
+
+def test_remove_folder_forgets_it_and_its_songs_but_keeps_played_ones() -> None:
+    library, store = _library(LibraryState(folders=(FOLDER, Path("otra")), history=(FIRST,)))
+    library.remove_folder(FOLDER)
+    assert store.state.folders == (Path("otra"),)
+    assert [entry.path for entry in library.search("")] == [FIRST]

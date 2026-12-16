@@ -1,5 +1,6 @@
 """Comando /carpeta: lista las carpetas de música guardadas o agrega una nueva."""
 from lyrish.cli.commands.command import Command
+from lyrish.cli.commands.remove_folder_command import REMOVE_FOLDER_COMMAND
 from lyrish.cli.session import Session
 from lyrish.cli.user_path import parse_user_path
 from lyrish.cli.views.folder_list_view import render_folder_list
@@ -22,7 +23,7 @@ def _list_folders(session: Session) -> None:
     if not folders:
         session.terminal.info(f"Aún no guardaste carpetas. Usa {FOLDER_COMMAND.signature} para agregar una.")
         return
-    session.terminal.show(render_folder_list(folders))
+    session.terminal.show(render_folder_list(folders, REMOVE_FOLDER_COMMAND.signature))
 
 
 FOLDER_COMMAND = Command(

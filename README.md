@@ -17,6 +17,7 @@ lyrish            # o, sin instalar: python -m lyrish
 Pega la ruta de una canción o escribe `/ayuda` para ver los comandos.
 
 - `/carpeta C:\Users\tu\Music` guarda una carpeta; Lyrish encuentra las canciones de sus subcarpetas.
+  `/carpeta` lista las carpetas guardadas y `/quitar 2` quita la segunda (sin número, pregunta cuál).
 - `/menu` lista tu biblioteca (las recientes primero, marcadas con ↺); `/menu búsqueda` filtra.
   Escribe el número de la canción para reproducirla.
 

@@ -5,6 +5,7 @@ from pathlib import Path
 from lyrish.cli.dispatcher import handle_input
 from lyrish.cli.session import Session
 from lyrish.modules.library.models import LibraryState
+from lyrish.modules.songs.models import Song
 from tests.fakes import FakePlayer, InMemoryLibraryStore, ScriptedKeyboard
 
 
@@ -66,3 +67,29 @@ def test_invalid_number_warns(
     keyboard.answers.append("7")
     handle_input(session, "/menu")
     assert "Elige un número del 1 al 1" in output.getvalue()
+
+
+class TaggedSongReader:
+    def read(self, path: Path) -> Song:
+        return Song(path, title=f"Título de {path.stem}", artist="La Banda")
+
+
+def test_shows_title_and_artist_from_tags(
+    session: Session, output: StringIO, library_store: InMemoryLibraryStore, tmp_path: Path
+) -> None:
+    library_store.state = LibraryState(songs=_songs(tmp_path, "pista01.mp3"))
+    session.song_reader = TaggedSongReader()
+    handle_input(session, "/menu")
+    shown = output.getvalue()
+    assert "Título de pista01" in shown
+    assert "La Banda" in shown
+
+
+def test_without_tags_shows_file_name_and_folder(
+    session: Session, output: StringIO, library_store: InMemoryLibraryStore, tmp_path: Path
+) -> None:
+    library_store.state = LibraryState(songs=_songs(tmp_path, "pista01.mp3"))
+    handle_input(session, "/menu")
+    shown = output.getvalue()
+    assert "pista01" in shown
+    assert tmp_path.name in shown

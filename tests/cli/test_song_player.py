@@ -5,6 +5,7 @@ from pathlib import Path
 from rich.console import Console
 
 from lyrish.cli.song_player import SongPlayer
+from lyrish.cli.languages.catalog import DEFAULT_LANGUAGE
 from lyrish.cli.terminal import Terminal
 from lyrish.cli.themes.catalog import DEFAULT_THEME
 from lyrish.modules.lyrics.models import LyricLine
@@ -30,7 +31,7 @@ class BrokenPlayer(FakePlayer):
 
 def _interactive_terminal(output: StringIO) -> Terminal:
     console = Console(file=output, width=TERMINAL_WIDTH, force_terminal=True, color_system=None)
-    return Terminal(console, DEFAULT_THEME, ScriptedKeyboard())
+    return Terminal(console, DEFAULT_THEME, DEFAULT_LANGUAGE, ScriptedKeyboard())
 
 
 def _interrupt(seconds: float) -> None:

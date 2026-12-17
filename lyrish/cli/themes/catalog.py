@@ -4,7 +4,7 @@ from lyrish.cli.themes.models import ColorTheme
 THEMES: tuple[ColorTheme, ...] = (
     ColorTheme(
         name="neon",
-        description="Fiesta: magenta y cian eléctricos",
+        description={"es": "Fiesta: magenta y cian eléctricos", "en": "Party: electric magenta and cyan"},
         gradient=("#ff00ff", "#d400ff", "#a100ff", "#6e3bff", "#00b3ff", "#00ffff"),
         brand="#ff00ff",
         accent="#00ffff",
@@ -17,7 +17,7 @@ THEMES: tuple[ColorTheme, ...] = (
     ),
     ColorTheme(
         name="minimal",
-        description="Blanco y gris, sin distracciones",
+        description={"es": "Blanco y gris, sin distracciones", "en": "White and gray, no distractions"},
         gradient=("#ffffff", "#e6e6e6", "#cccccc", "#b3b3b3", "#999999", "#808080"),
         brand="#ffffff",
         accent="#d0d0d0",
@@ -30,7 +30,7 @@ THEMES: tuple[ColorTheme, ...] = (
     ),
     ColorTheme(
         name="retro",
-        description="Monitor ámbar de los 80",
+        description={"es": "Monitor ámbar de los 80", "en": "80s amber monitor"},
         gradient=("#ffd37a", "#ffc24d", "#ffb000", "#e69a00", "#cc8400", "#b36f00"),
         brand="#ffb000",
         accent="#ffd37a",
@@ -43,7 +43,7 @@ THEMES: tuple[ColorTheme, ...] = (
     ),
     ColorTheme(
         name="matrix",
-        description="Verde fósforo sobre negro",
+        description={"es": "Verde fósforo sobre negro", "en": "Phosphor green on black"},
         gradient=("#c8ffc8", "#8cff8c", "#50ff50", "#1aff1a", "#00cc00", "#009900"),
         brand="#00ff41",
         accent="#a8ffb0",
@@ -56,7 +56,7 @@ THEMES: tuple[ColorTheme, ...] = (
     ),
     ColorTheme(
         name="sunset",
-        description="Atardecer: naranja, coral y violeta",
+        description={"es": "Atardecer: naranja, coral y violeta", "en": "Sunset: orange, coral and violet"},
         gradient=("#ffd166", "#ffa94d", "#ff7b54", "#ff5e78", "#d94f9b", "#8f4fd9"),
         brand="#ff7b54",
         accent="#ffd166",
@@ -69,7 +69,7 @@ THEMES: tuple[ColorTheme, ...] = (
     ),
     ColorTheme(
         name="ocean",
-        description="Mar profundo: azules y turquesa",
+        description={"es": "Mar profundo: azules y turquesa", "en": "Deep sea: blues and turquoise"},
         gradient=("#caf0f8", "#90e0ef", "#48cae4", "#00b4d8", "#0096c7", "#0077b6"),
         brand="#00b4d8",
         accent="#90e0ef",
@@ -82,7 +82,7 @@ THEMES: tuple[ColorTheme, ...] = (
     ),
     ColorTheme(
         name="sakura",
-        description="Flor de cerezo: rosas suaves",
+        description={"es": "Flor de cerezo: rosas suaves", "en": "Cherry blossom: soft pinks"},
         gradient=("#fff0f5", "#ffd6e5", "#ffb7d0", "#ff99bb", "#f07aa6", "#d95c8f"),
         brand="#ff99bb",
         accent="#ffd6e5",
@@ -95,7 +95,7 @@ THEMES: tuple[ColorTheme, ...] = (
     ),
     ColorTheme(
         name="vaporwave",
-        description="Estética 90s: rosa pastel y cian",
+        description={"es": "Estética 90s: rosa pastel y cian", "en": "90s aesthetic: pastel pink and cyan"},
         gradient=("#ff71ce", "#e47bdc", "#b967ff", "#8c8cff", "#01cdfe", "#05ffa1"),
         brand="#ff71ce",
         accent="#01cdfe",
@@ -108,7 +108,7 @@ THEMES: tuple[ColorTheme, ...] = (
     ),
     ColorTheme(
         name="forest",
-        description="Bosque: verdes musgo y tierra",
+        description={"es": "Bosque: verdes musgo y tierra", "en": "Forest: moss greens and earth"},
         gradient=("#d8e9a8", "#b5d487", "#8fbf6a", "#6a9f4f", "#4e7d3a", "#3a5f2b"),
         brand="#8fbf6a",
         accent="#d8e9a8",
@@ -121,7 +121,7 @@ THEMES: tuple[ColorTheme, ...] = (
     ),
     ColorTheme(
         name="ice",
-        description="Hielo: blanco azulado y lavanda",
+        description={"es": "Hielo: blanco azulado y lavanda", "en": "Ice: bluish white and lavender"},
         gradient=("#ffffff", "#e3f2fd", "#c5e1f5", "#a7c7e7", "#9fa8da", "#8c7ae6"),
         brand="#a7c7e7",
         accent="#e3f2fd",

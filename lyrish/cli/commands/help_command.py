@@ -5,12 +5,7 @@ from lyrish.cli.views.help_view import render_help
 
 
 def _show_help(session: Session, arguments: str) -> None:
-    session.terminal.show(render_help(session.commands))
+    session.terminal.show(render_help(session.commands, session.terminal.texts))
 
 
-HELP_COMMAND = Command(
-    name="/ayuda",
-    description="Muestra esta lista de comandos",
-    handler=_show_help,
-    aliases=("/help", "/?"),
-)
+HELP_COMMAND = Command(text=lambda texts: texts.help_command, handler=_show_help)

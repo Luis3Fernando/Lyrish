@@ -16,3 +16,13 @@ def test_empty_document_uses_defaults() -> None:
 
 def test_ignores_theme_with_wrong_type() -> None:
     assert DocumentSettingsStore(InMemoryDocument({"theme": 7})).load() == Settings()
+
+
+def test_saved_language_is_loaded_back() -> None:
+    store = DocumentSettingsStore(InMemoryDocument())
+    store.save(Settings(theme="retro", language="en"))
+    assert store.load() == Settings(theme="retro", language="en")
+
+
+def test_ignores_language_with_wrong_type() -> None:
+    assert DocumentSettingsStore(InMemoryDocument({"language": ["en"]})).load() == Settings()

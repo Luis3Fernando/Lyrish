@@ -7,6 +7,7 @@ from rich.console import Console
 
 from lyrish.cli.commands.catalog import COMMANDS
 from lyrish.cli.commands.command_registry import CommandRegistry
+from lyrish.cli.languages.catalog import LANGUAGES, language_or_default
 from lyrish.cli.session import Session
 from lyrish.cli.shell import run_shell
 from lyrish.cli.song_player import SongPlayer
@@ -40,14 +41,15 @@ FALLBACK_DATA_FOLDER = ".config"
 def main() -> None:
     data_folder = _user_data_folder()
     settings = DocumentSettingsStore(JsonFile(data_folder / SETTINGS_FILE_NAME))
+    saved = settings.load()
     song_player = SongPlayer(
         player=PygamePlayer(PlaybackClock(time.monotonic)),
         lyrics=_lyrics_service(data_folder / LYRICS_FOLDER_NAME),
         wait=time.sleep,
     )
     session = Session(
-        terminal=Terminal(Console(), theme_or_default(settings.load().theme), input),
-        commands=CommandRegistry(COMMANDS),
+        terminal=Terminal(Console(), theme_or_default(saved.theme), language_or_default(saved.language), input),
+        commands=CommandRegistry(COMMANDS, LANGUAGES),
         library=LibraryService(
             DocumentLibraryStore(JsonFile(data_folder / LIBRARY_FILE_NAME)),
             FileSystemSongScanner(is_supported_audio),

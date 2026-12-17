@@ -9,6 +9,7 @@ PANEL_HORIZONTAL_PADDING = 2
 PANEL_BORDER_WIDTH = 1
 PANEL_FRAME_WIDTH = 2 * (PANEL_HORIZONTAL_PADDING + PANEL_BORDER_WIDTH)
 TABLE_PADDING = (0, 2)
+COMMAND_SLOT = "\x00"
 
 
 def framed_panel(content: RenderableType, title: str | None = None, expand: bool = False) -> Panel:
@@ -19,3 +20,8 @@ def framed_panel(content: RenderableType, title: str | None = None, expand: bool
         expand=expand,
         padding=(PANEL_VERTICAL_PADDING, PANEL_HORIZONTAL_PADDING),
     )
+
+
+def command_hint(template: str, command: str, **values: object) -> Text:
+    before, _, after = template.format(command=COMMAND_SLOT, **values).partition(COMMAND_SLOT)
+    return Text.assemble(INDENT, (before, "muted"), (command, "accent"), (after, "muted"))

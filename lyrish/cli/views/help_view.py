@@ -1,4 +1,4 @@
-"""Tabla de comandos con sus alias y atajos de teclado."""
+"""Tabla de comandos con sus alias y atajos de teclado, en el idioma activo."""
 from typing import Iterable
 
 from rich.console import Group
@@ -7,29 +7,33 @@ from rich.table import Table
 from rich.text import Text
 
 from lyrish.cli.commands.command import Command
+from lyrish.cli.languages.models import Texts
 from lyrish.cli.views.layout import TABLE_PADDING, framed_panel
 
-
-def render_help(commands: Iterable[Command]) -> Panel:
-    return framed_panel(Group(_commands_table(commands), _keyboard_tips()), title="Comandos")
+TIP_SEPARATOR = "  ·  "
 
 
-def _commands_table(commands: Iterable[Command]) -> Table:
+def render_help(commands: Iterable[Command], texts: Texts) -> Panel:
+    return framed_panel(Group(_commands_table(commands, texts), _keyboard_tips(texts)), title=texts.help_title)
+
+
+def _commands_table(commands: Iterable[Command], texts: Texts) -> Table:
     table = Table(box=None, show_header=True, header_style="accent", padding=TABLE_PADDING)
-    table.add_column("Comando", style="brand", no_wrap=True)
-    table.add_column("Alias", style="muted")
-    table.add_column("Descripción", style="text")
+    table.add_column(texts.command_header, style="brand", no_wrap=True)
+    table.add_column(texts.aliases_header, style="muted")
+    table.add_column(texts.description_header, style="text")
     for command in commands:
-        table.add_row(Text(command.signature), Text(", ".join(command.aliases)), Text(command.description))
+        text = command.in_language(texts)
+        table.add_row(Text(text.signature), Text(", ".join(text.aliases)), Text(text.description))
     return table
 
 
-def _keyboard_tips() -> Text:
+def _keyboard_tips(texts: Texts) -> Text:
     return Text.assemble(
         ("\n♪ ", "accent"),
-        ("Pega la ruta de un archivo de audio para reproducirlo.\n", "text"),
+        (f"{texts.paste_tip}\n", "text"),
         ("⌨ ", "accent"),
-        ("Tab", "brand"), (" autocompleta  ·  ", "muted"),
-        ("Ctrl+C", "brand"), (" cancela  ·  ", "muted"),
-        ("Ctrl+D", "brand"), (" sale", "muted"),
+        ("Tab", "brand"), (f" {texts.tab_tip}{TIP_SEPARATOR}", "muted"),
+        ("Ctrl+C", "brand"), (f" {texts.cancel_tip}{TIP_SEPARATOR}", "muted"),
+        ("Ctrl+D", "brand"), (f" {texts.exit_tip}", "muted"),
     )

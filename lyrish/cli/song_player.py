@@ -1,6 +1,7 @@
 """Reproduce una canción mostrando su letra sincronizada hasta que termina o se cancela."""
 from typing import Callable
 
+from lyrish.cli.languages.models import Texts
 from lyrish.cli.terminal import LiveUpdate, Terminal
 from lyrish.cli.views.now_playing_view import render_now_playing
 from lyrish.modules.lyrics.lyric_timeline import locate_line
@@ -21,24 +22,27 @@ class SongPlayer:
         self._wait = wait
 
     def play(self, terminal: Terminal, song: Song) -> None:
+        texts = terminal.texts
         try:
-            with terminal.working(f"Buscando la letra de {song.name}…"):
+            with terminal.working(texts.searching_lyrics.format(song=song.name)):
                 lines = self._lyrics.find_lyrics(song)
             self._player.play(song.path)
             with terminal.live() as show:
-                self._follow_until_finished(show, song, lines)
-            terminal.success(f"Terminó: {song.name}")
+                self._follow_until_finished(show, song, lines, texts)
+            terminal.success(texts.song_finished.format(song=song.name))
         except PlaybackError as error:
-            terminal.error(f"No pude reproducir {song.name}: {error}")
+            terminal.error(texts.playback_failed.format(song=song.name, error=error))
         except KeyboardInterrupt:
-            terminal.info(f"Detuviste {song.name}.")
+            terminal.info(texts.song_stopped.format(song=song.name))
         finally:
             self._player.stop()
 
-    def _follow_until_finished(self, show: LiveUpdate, song: Song, lines: list[LyricLine] | None) -> None:
+    def _follow_until_finished(
+        self, show: LiveUpdate, song: Song, lines: list[LyricLine] | None, texts: Texts
+    ) -> None:
         while self._player.is_playing():
             elapsed_seconds = self._player.elapsed_seconds()
-            show(render_now_playing(song, _position(lines, elapsed_seconds), elapsed_seconds))
+            show(render_now_playing(song, _position(lines, elapsed_seconds), elapsed_seconds, texts))
             self._wait(FRAME_SECONDS)
 
 

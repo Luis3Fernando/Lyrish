@@ -11,11 +11,12 @@ def open_song(session: Session, raw_path: str) -> None:
 
 
 def play_file(session: Session, path: Path) -> None:
+    texts = session.terminal.texts
     if not path.is_file():
-        session.terminal.error(f"No encontré el archivo: {path}")
+        session.terminal.error(texts.file_not_found.format(path=path))
         return
     if not is_supported_audio(path):
-        session.terminal.warning(f"Formato no soportado. Usa: {', '.join(SUPPORTED_AUDIO_EXTENSIONS)}")
+        session.terminal.warning(texts.unsupported_format.format(formats=", ".join(SUPPORTED_AUDIO_EXTENSIONS)))
         return
     resolved = path.resolve()
     session.library.remember_played(resolved)

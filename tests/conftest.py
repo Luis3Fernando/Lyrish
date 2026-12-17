@@ -6,6 +6,7 @@ from rich.console import Console
 
 from lyrish.cli.commands.catalog import COMMANDS
 from lyrish.cli.commands.command_registry import CommandRegistry
+from lyrish.cli.languages.catalog import DEFAULT_LANGUAGE, LANGUAGES
 from lyrish.cli.session import Session
 from lyrish.cli.song_player import SongPlayer
 from lyrish.cli.terminal import Terminal
@@ -66,8 +67,8 @@ def session(
 ) -> Session:
     console = Console(file=output, width=TEST_CONSOLE_WIDTH, color_system=None)
     return Session(
-        terminal=Terminal(console, DEFAULT_THEME, keyboard),
-        commands=CommandRegistry(COMMANDS),
+        terminal=Terminal(console, DEFAULT_THEME, DEFAULT_LANGUAGE, keyboard),
+        commands=CommandRegistry(COMMANDS, LANGUAGES),
         library=LibraryService(library_store, scanner),
         settings=settings_store,
         song_reader=PathOnlySongReader(),

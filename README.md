@@ -38,6 +38,7 @@
 - **Music Library:** Save your music folders and Lyrish finds every song in them and their subfolders. Songs opened by path and a history of recent plays are saved too.
 - **Searchable Menu:** `/menu` lists your library with recent songs first. Type a few words to filter, ignoring case and accents, and pick a song by its number.
 - **Color Themes:** Ten palettes (neon, minimal, retro, matrix, sunset, ocean, sakura, vaporwave, forest and ice). Your choice is remembered for the next session.
+- **Spanish or English:** `/idioma en` (or `/language es`) switches the whole interface, and the choice is remembered too.
 - **Friendly Prompt:** Commands with aliases, autocomplete with `Tab`, suggestions when you mistype, and `Ctrl+C` stops the song without closing the app.
 - **Standalone Executable:** One `build.ps1` creates `Lyrish.exe`, which runs with a double click on any Windows machine without installing Python.
 
@@ -55,11 +56,12 @@ lyrish/
 │   ├── songs/      # The Song model and tag reading (mutagen)
 │   ├── lyrics/     # LRC format, line timeline, lookup order, local/embedded/library/LRCLIB sources
 │   ├── library/    # Saved folders, played songs, history and search
-│   ├── settings/   # User preferences (chosen theme)
+│   ├── settings/   # User preferences (chosen theme and language)
 │   └── storage/    # JSON documents in the user's data folder
 └── cli/            # The interactive terminal
     ├── commands/   # One file per command, plus the catalog and registry
     ├── views/      # Functions that build what is drawn (they never print)
+    ├── languages/  # Interface texts in Spanish and English
     └── themes/     # Color theme model and catalog
 tests/              # Mirrors lyrish/, with fakes for every adapter
 ```
@@ -175,7 +177,7 @@ lyrish
 # or, without installing: python -m lyrish
 ```
 
-Paste the path of a song, or type `/ayuda` to see the commands:
+Paste the path of a song, or type `/ayuda` to see the commands. Every command also has an English name (`/help`, `/folder`, `/theme`, `/language`…) that works in both languages:
 
 | Command | What it does |
 | --- | --- |
@@ -184,6 +186,7 @@ Paste the path of a song, or type `/ayuda` to see the commands:
 | `/carpeta [path]` | Lists your music folders, or adds one |
 | `/quitar [number]` | Removes a saved folder |
 | `/tema [name]` | Lists the color themes, or switches to one |
+| `/idioma [code]` | Lists the languages, or switches to one (`es`, `en`) |
 | `/limpiar` · `/salir` | Clears the screen · closes Lyrish |
 
 ### 4️⃣ Run the tests
@@ -213,7 +216,7 @@ This creates `dist\Lyrish.exe` with the Lyrish logo as its icon. It runs with a 
 
 Themes are fully data-driven. No command or view code needs to change:
 
-1. Add a `ColorTheme` entry to `THEMES` in `lyrish/cli/themes/catalog.py`, with a name, a description, a six-color gradient for the banner and the colors for text, accents, messages and borders.
+1. Add a `ColorTheme` entry to `THEMES` in `lyrish/cli/themes/catalog.py`, with a name, a description in every language, a six-color gradient for the banner and the colors for text, accents, messages and borders.
 
 `/tema` lists it with its color swatch, autocomplete suggests it, and the choice is remembered between sessions automatically. New commands work the same way: one file in `lyrish/cli/commands/` and one entry in `catalog.py`.
 

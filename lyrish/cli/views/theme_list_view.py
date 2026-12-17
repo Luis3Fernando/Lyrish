@@ -5,28 +5,25 @@ from rich.console import Group
 from rich.table import Table
 from rich.text import Text
 
+from lyrish.cli.languages.models import Language
 from lyrish.cli.themes.models import ColorTheme
-from lyrish.cli.views.layout import INDENT, TABLE_PADDING, framed_panel
+from lyrish.cli.views.layout import TABLE_PADDING, command_hint, framed_panel
+from lyrish.cli.views.marked_name import marked_name
 
-CURRENT_MARKER = "▶"
-OTHER_MARKER = " "
 SWATCH_BLOCK = "██"
 
 
-def render_theme_list(themes: Iterable[ColorTheme], current: ColorTheme, change_usage: str) -> Group:
+def render_theme_list(themes: Iterable[ColorTheme], current: ColorTheme, language: Language) -> Group:
+    texts = language.texts
     table = Table(box=None, show_header=False, padding=TABLE_PADDING)
     table.add_column(no_wrap=True)
     table.add_column(no_wrap=True)
     table.add_column()
     for theme in themes:
-        table.add_row(_theme_name(theme, theme == current), _swatch(theme), Text(theme.description, style="muted"))
-    hint = Text.assemble(INDENT, ("Usa ", "muted"), (change_usage, "accent"), (" para cambiarlo.", "muted"))
-    return Group(framed_panel(table, title="Temas"), hint)
-
-
-def _theme_name(theme: ColorTheme, is_current: bool) -> Text:
-    marker = CURRENT_MARKER if is_current else OTHER_MARKER
-    return Text(f"{marker} {theme.name}", style="brand" if is_current else "text")
+        description = Text(language.pick(theme.description), style="muted")
+        table.add_row(marked_name(theme.name, theme == current), _swatch(theme), description)
+    hint = command_hint(texts.change_theme_hint, texts.theme_command.signature)
+    return Group(framed_panel(table, title=texts.themes_title), hint)
 
 
 def _swatch(theme: ColorTheme) -> Text:

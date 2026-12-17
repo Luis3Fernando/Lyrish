@@ -7,25 +7,20 @@ from lyrish.cli.views.folder_list_view import render_folder_list
 
 def _remove_folder(session: Session, arguments: str) -> None:
     terminal = session.terminal
+    texts = terminal.texts
     folders = session.library.folders()
     if not folders:
-        terminal.info("No tienes carpetas guardadas.")
+        terminal.info(texts.no_saved_folders)
         return
     if arguments:
         folder = pick_by_number(terminal, folders, arguments)
     else:
-        terminal.show(render_folder_list(folders, REMOVE_FOLDER_COMMAND.signature))
-        folder = ask_for_choice(terminal, folders, "Número de la carpeta a quitar (Enter para volver):")
+        terminal.show(render_folder_list(folders, texts))
+        folder = ask_for_choice(terminal, folders, texts.folder_to_remove_question)
     if folder is None:
         return
     session.library.remove_folder(folder)
-    terminal.success(f"Quité la carpeta {folder}. Las canciones que ya reprodujiste siguen en tu historial.")
+    terminal.success(texts.folder_removed.format(folder=folder))
 
 
-REMOVE_FOLDER_COMMAND = Command(
-    name="/quitar",
-    description="Quita una carpeta de tu biblioteca",
-    handler=_remove_folder,
-    aliases=("/quitar-carpeta",),
-    usage="[número]",
-)
+REMOVE_FOLDER_COMMAND = Command(text=lambda texts: texts.remove_folder_command, handler=_remove_folder)

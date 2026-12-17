@@ -22,7 +22,7 @@ The goal: **any local song plays, and its lyrics show up in real time.**
 
 ### Features
 
-- Interactive prompt with commands, autocomplete and color themes (neon, minimal, retro, matrix, sunset, ocean, sakura, vaporwave, forest, ice).
+- Interactive prompt in Spanish or English, with commands, autocomplete and color themes (neon, minimal, retro, matrix, sunset, ocean, sakura, vaporwave, forest, ice).
 - Saved music folders: the user adds a folder and Lyrish finds every song in it and its subfolders. Songs added by path are saved too.
 - History of played songs, and a menu to choose from the library with search.
 
@@ -69,7 +69,7 @@ lyrish/
 │   │       ├── document_library_store.py # Library state as a JSON document
 │   │       └── filesystem_song_scanner.py
 │   ├── settings/
-│   │   ├── models.py          #   Settings (chosen theme)
+│   │   ├── models.py          #   Settings (chosen theme and language)
 │   │   ├── interfaces.py      #   SettingsStore protocol
 │   │   └── adapters/
 │   │       └── document_settings_store.py
@@ -103,9 +103,10 @@ lyrish/
     ├── song_player.py         #   Plays a song with live lyrics until it ends or Ctrl+C
     ├── completer.py           #   Autocomplete
     ├── session.py             #   Session state
-    ├── terminal.py            #   Prints views and messages with the active theme
+    ├── terminal.py            #   Prints views and messages with the active theme and language
     ├── commands/              #   One file per command, plus catalog and registry
     ├── views/                 #   Build what is drawn (renderables)
+    ├── languages/             #   Interface texts: model, one file per language, catalog
     └── themes/                #   Color theme model and catalog
 tests/                         # Mirrors lyrish/: tests/cli/, tests/modules/<module>/
 └── fixtures/                  # Small sample files used by tests
@@ -135,6 +136,8 @@ Every module in `modules/` uses the same file names, so any module reads the sam
 | `views/<name>_view.py` | Functions `render_*` that return rich renderables. They never print | components |
 | `views/layout.py` | Shared visual pieces: panel, indent, paddings | shared styles |
 | `themes/catalog.py` | The tuple of all themes | config |
+| `languages/<language>.py` | Every text the user sees, in one language (`Texts`) | i18n files |
+| `languages/catalog.py` | The tuple of all languages | config |
 | `terminal.py` | The only place that prints | renderer |
 
 - Commands receive `(session, arguments)` and reach the terminal and the commands through `session`. No global state.
@@ -157,7 +160,8 @@ Every module in `modules/` uses the same file names, so any module reads the sam
   """Reglas sobre archivos de audio."""
   ```
 
-- Text shown to the user (UI messages, command names such as `/ayuda`) is in Spanish.
+- Text shown to the user (UI messages, command names such as `/ayuda`) never lives in code: it is a field of `Texts` in `cli/languages/models.py`, written in every language file (`spanish.py`, `english.py`). Views and commands read it from `session.terminal.texts`.
+- A command's name, aliases, description and usage are a `CommandText` in each language. Every language's names work at any time; help and autocomplete show the active language's.
 
 ### No comments
 

@@ -8,7 +8,6 @@ from lyrish.cli.views.layout import PANEL_FRAME_WIDTH, framed_panel
 
 BANNER_WORD = "LYRISH"
 COMPACT_TITLE = "♪ L Y R I S H ♪"
-SUBTITLE = "Tu música, con la letra en tiempo real"
 
 LETTERS = {
     "L": ("██╗     ", "██║     ", "██║     ", "██║     ", "███████╗", "╚══════╝"),
@@ -25,10 +24,10 @@ BANNER_ROWS = tuple(
 BANNER_WIDTH = max(len(row) for row in BANNER_ROWS)
 
 
-def render_banner(theme: ColorTheme, available_width: int) -> Panel:
+def render_banner(theme: ColorTheme, available_width: int, subtitle: str) -> Panel:
     fits = available_width >= BANNER_WIDTH + PANEL_FRAME_WIDTH
     title = _large_title(theme) if fits else _compact_title(theme)
-    return framed_panel(Group(title, Text(), Text(SUBTITLE, style="muted")))
+    return framed_panel(Group(title, Text(), Text(subtitle, style="muted")))
 
 
 def _large_title(theme: ColorTheme) -> Text:

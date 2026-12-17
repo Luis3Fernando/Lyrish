@@ -7,9 +7,4 @@ def _exit(session: Session, arguments: str) -> None:
     session.running = False
 
 
-EXIT_COMMAND = Command(
-    name="/salir",
-    description="Cierra Lyrish",
-    handler=_exit,
-    aliases=("/exit", "/q"),
-)
+EXIT_COMMAND = Command(text=lambda texts: texts.exit_command, handler=_exit)

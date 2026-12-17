@@ -4,6 +4,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Callable
 
+from lyrish.cli.languages.models import CommandText, Language, Texts
+
 if TYPE_CHECKING:
     from lyrish.cli.session import Session
 
@@ -17,26 +19,19 @@ class ArgumentSuggestion:
 
 
 CommandHandler = Callable[["Session", str], None]
-ArgumentSuggester = Callable[[], tuple[ArgumentSuggestion, ...]]
+CommandTextSelector = Callable[[Texts], CommandText]
+ArgumentSuggester = Callable[[Language], tuple[ArgumentSuggestion, ...]]
 
 
-def no_argument_suggestions() -> tuple[ArgumentSuggestion, ...]:
+def no_argument_suggestions(language: Language) -> tuple[ArgumentSuggestion, ...]:
     return ()
 
 
 @dataclass(frozen=True)
 class Command:
-    name: str
-    description: str
+    text: CommandTextSelector
     handler: CommandHandler
-    aliases: tuple[str, ...] = ()
-    usage: str = ""
     suggest_arguments: ArgumentSuggester = no_argument_suggestions
 
-    @property
-    def names(self) -> tuple[str, ...]:
-        return (self.name, *self.aliases)
-
-    @property
-    def signature(self) -> str:
-        return f"{self.name} {self.usage}" if self.usage else self.name
+    def in_language(self, texts: Texts) -> CommandText:
+        return self.text(texts)

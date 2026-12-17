@@ -1,0 +1,73 @@
+"""Textos de la interfaz en inglés."""
+from lyrish.cli.languages.models import CommandText, Language, Texts
+
+ENGLISH = Language(
+    code="en",
+    name="English",
+    texts=Texts(
+        help_command=CommandText("/help", "Shows this list of commands", aliases=("/?",)),
+        menu_command=CommandText(
+            "/menu",
+            "Pick a song from your library (recent ones first)",
+            aliases=("/history", "/library"),
+            usage="[search]",
+        ),
+        folder_command=CommandText(
+            "/folder", "Lists your music folders or adds one", aliases=("/folders",), usage="[path]"
+        ),
+        remove_folder_command=CommandText(
+            "/remove", "Removes a folder from your library", aliases=("/remove-folder",), usage="[number]"
+        ),
+        theme_command=CommandText("/theme", "Lists the themes or switches to one", usage="[name]"),
+        language_command=CommandText(
+            "/language", "Lists the languages or switches to one", aliases=("/lang",), usage="[code]"
+        ),
+        clear_command=CommandText("/clear", "Clears the screen", aliases=("/cls",)),
+        exit_command=CommandText("/exit", "Closes Lyrish", aliases=("/quit", "/q")),
+        banner_subtitle="Your music, with the lyrics in real time",
+        welcome_hint="Paste the path of a song or type {command} to see the commands.",
+        farewell="Thanks for using Lyrish. See you next time!",
+        cancelled="Cancelled.",
+        unknown_command="Unknown command: {name}. {hint}",
+        did_you_mean="Did you mean {name}?",
+        see_commands="Type {command} to see the commands.",
+        choose_number="Choose a number from 1 to {count}.",
+        file_not_found="File not found: {path}",
+        unsupported_format="Unsupported format. Use: {formats}",
+        searching_lyrics="Looking for the lyrics of {song}…",
+        song_finished="Finished: {song}",
+        playback_failed="Could not play {song}: {error}",
+        song_stopped="You stopped {song}.",
+        no_lyrics="Lyrics not available for this song",
+        stops_song="stops the song",
+        help_title="Commands",
+        command_header="Command",
+        aliases_header="Aliases",
+        description_header="Description",
+        paste_tip="Paste the path of an audio file to play it.",
+        tab_tip="autocompletes",
+        cancel_tip="cancels",
+        exit_tip="exits",
+        folder_not_found="Folder not found: {folder}",
+        folder_saved="Folder saved with {count} songs: {folder}",
+        no_folders_yet="You have not saved any folders yet. Use {command} to add one.",
+        folders_title="Music folders",
+        remove_folder_hint="Use {command} to remove one.",
+        no_saved_folders="You have no saved folders.",
+        folder_to_remove_question="Number of the folder to remove (Enter to go back):",
+        folder_removed="Removed the folder {folder}. Songs you already played stay in your history.",
+        song_question="Number of the song (Enter to go back):",
+        no_song_matches="No song matches '{query}'.",
+        empty_library="Your library is empty. Paste the path of a song or add a folder with {command}.",
+        library_title="Library",
+        more_songs_hint="There are {count} more. Use {command} to filter.",
+        themes_title="Themes",
+        change_theme_hint="Use {command} to switch.",
+        unknown_theme="There is no theme '{name}'. Available: {available}",
+        theme_activated="Theme '{name}' activated.",
+        languages_title="Languages",
+        change_language_hint="Use {command} to switch.",
+        unknown_language="There is no language '{name}'. Available: {available}",
+        language_activated="Language switched to English.",
+    ),
+)

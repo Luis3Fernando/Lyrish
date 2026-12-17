@@ -1,6 +1,5 @@
 """Decide qué hacer con lo que escribe el usuario: ejecutar un comando o abrir una canción."""
 from lyrish.cli.commands.command import COMMAND_PREFIX
-from lyrish.cli.commands.help_command import HELP_COMMAND
 from lyrish.cli.session import Session
 from lyrish.cli.song_opener import open_song
 
@@ -25,6 +24,7 @@ def _run_command(session: Session, text: str) -> None:
 
 
 def _report_unknown_command(session: Session, name: str) -> None:
+    texts = session.terminal.texts
     closest = session.commands.closest_name(name)
-    hint = f"¿Quisiste decir {closest}?" if closest else f"Escribe {HELP_COMMAND.name} para ver los comandos."
-    session.terminal.error(f"Comando desconocido: {name}. {hint}")
+    hint = texts.did_you_mean.format(name=closest) if closest else texts.see_commands.format(command=texts.help_command.name)
+    session.terminal.error(texts.unknown_command.format(name=name, hint=hint))

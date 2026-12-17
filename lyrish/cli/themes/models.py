@@ -3,11 +3,13 @@ from dataclasses import dataclass
 
 from rich.theme import Theme
 
+from lyrish.cli.languages.models import LocalizedText
+
 
 @dataclass(frozen=True)
 class ColorTheme:
     name: str
-    description: str
+    description: LocalizedText
     gradient: tuple[str, ...]
     brand: str
     accent: str

@@ -2,20 +2,18 @@
 from rich.console import Group
 from rich.text import Text
 
+from lyrish.cli.languages.models import Texts
 from lyrish.cli.themes.models import ColorTheme
 from lyrish.cli.views.banner_view import render_banner
-from lyrish.cli.views.layout import INDENT
+from lyrish.cli.views.layout import INDENT, command_hint
+
+FAREWELL_SYMBOL = "♪"
 
 
-def render_welcome(theme: ColorTheme, available_width: int, help_command_name: str) -> Group:
-    hint = Text.from_markup(
-        f"{INDENT}[muted]Pega la ruta de una canción o escribe[/muted] "
-        f"[accent]{help_command_name}[/accent][muted] para ver los comandos.[/muted]\n"
-    )
-    return Group(render_banner(theme, available_width), hint)
+def render_welcome(theme: ColorTheme, available_width: int, texts: Texts) -> Group:
+    hint = command_hint(texts.welcome_hint, texts.help_command.name)
+    return Group(render_banner(theme, available_width, texts.banner_subtitle), hint, Text())
 
 
-def render_farewell() -> Text:
-    return Text.from_markup(
-        f"\n{INDENT}[brand]♪[/brand] [muted]Gracias por usar Lyrish. ¡Hasta la próxima![/muted]\n"
-    )
+def render_farewell(texts: Texts) -> Text:
+    return Text.assemble("\n", INDENT, (FAREWELL_SYMBOL, "brand"), " ", (texts.farewell, "muted"), "\n")

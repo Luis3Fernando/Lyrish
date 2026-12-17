@@ -15,7 +15,7 @@ PROMPT_SYMBOL = "❯ "
 
 
 def run_shell(session: Session) -> None:
-    prompt = PromptSession(history=InMemoryHistory(), completer=LyrishCompleter(session.commands))
+    prompt = PromptSession(history=InMemoryHistory(), completer=_completer(session))
     show_welcome(session)
 
     while session.running:
@@ -27,7 +27,7 @@ def run_shell(session: Session) -> None:
             break
         _handle_without_closing(session, text)
 
-    session.terminal.show(render_farewell())
+    session.terminal.show(render_farewell(session.terminal.texts))
 
 
 def _handle_without_closing(session: Session, text: str) -> None:
@@ -35,7 +35,11 @@ def _handle_without_closing(session: Session, text: str) -> None:
         handle_input(session, text)
     except KeyboardInterrupt:
         session.terminal.show("")
-        session.terminal.info("Cancelado.")
+        session.terminal.info(session.terminal.texts.cancelled)
+
+
+def _completer(session: Session) -> LyrishCompleter:
+    return LyrishCompleter(session.commands, lambda: session.terminal.language)
 
 
 def _prompt_message(theme: ColorTheme) -> FormattedText:

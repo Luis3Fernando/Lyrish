@@ -16,5 +16,5 @@ def pick_by_number(terminal: Terminal, options: Sequence[Option], answer: str) -
     index = int(answer) - 1 if answer.isdigit() else -1
     if 0 <= index < len(options):
         return options[index]
-    terminal.warning(f"Elige un número del 1 al {len(options)}.")
+    terminal.warning(terminal.texts.choose_number.format(count=len(options)))
     return None

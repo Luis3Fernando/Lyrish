@@ -3,6 +3,7 @@ from rich.console import Group, RenderableType
 from rich.panel import Panel
 from rich.text import Text
 
+from lyrish.cli.languages.models import Texts
 from lyrish.cli.views.layout import framed_panel
 from lyrish.modules.lyrics.models import LyricLine, LyricPosition
 from lyrish.modules.lyrics.typing_reveal import visible_characters
@@ -11,7 +12,7 @@ from lyrish.modules.songs.models import Song
 TITLE_SYMBOL = "♪"
 WAITING_SYMBOL = "♪"
 TYPING_CURSOR = "▌"
-NO_LYRICS_MESSAGE = "Letra no disponible para esta canción"
+STOP_KEY = "Ctrl+C"
 BAR_WIDTH = 30
 BAR_FILLED = "━"
 BAR_EMPTY = "─"
@@ -19,13 +20,13 @@ SECONDS_PER_MINUTE = 60
 CENTER = "center"
 
 
-def render_now_playing(song: Song, position: LyricPosition | None, elapsed_seconds: float) -> Panel:
+def render_now_playing(song: Song, position: LyricPosition | None, elapsed_seconds: float, texts: Texts) -> Panel:
     content = Group(
         _artist(song.artist),
-        _lyrics(position, elapsed_seconds),
+        _lyrics(position, elapsed_seconds, texts.no_lyrics),
         Text(),
         _progress(elapsed_seconds, song.duration_seconds),
-        _stop_hint(),
+        _stop_hint(texts.stops_song),
     )
     return framed_panel(content, title=f"{TITLE_SYMBOL} {song.name}", expand=True)
 
@@ -41,9 +42,9 @@ def _artist(artist: str | None) -> RenderableType:
     return Text(f"{artist}\n", style="accent", justify=CENTER)
 
 
-def _lyrics(position: LyricPosition | None, elapsed_seconds: float) -> RenderableType:
+def _lyrics(position: LyricPosition | None, elapsed_seconds: float, no_lyrics: str) -> RenderableType:
     if position is None:
-        return Text(NO_LYRICS_MESSAGE, style="muted", justify=CENTER)
+        return Text(no_lyrics, style="muted", justify=CENTER)
     return Group(
         _previous_line(position.previous),
         _current_line(position, elapsed_seconds),
@@ -78,5 +79,5 @@ def _progress(elapsed_seconds: float, duration_seconds: float | None) -> Text:
     )
 
 
-def _stop_hint() -> Text:
-    return Text.assemble(("Ctrl+C", "brand"), (" detiene la canción", "muted"), justify=CENTER)
+def _stop_hint(stops_song: str) -> Text:
+    return Text.assemble((STOP_KEY, "brand"), (f" {stops_song}", "muted"), justify=CENTER)

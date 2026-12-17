@@ -37,7 +37,7 @@
 - **Reads Your Tags:** Title, artist and duration come from the file's tags. Lyrish plays MP3, WAV, OGG and FLAC. The duration is used to pick the right version of the lyrics.
 - **Music Library:** Save your music folders and Lyrish finds every song in them and their subfolders. Songs opened by path and a history of recent plays are saved too.
 - **Searchable Menu:** `/menu` lists your library with recent songs first. Type a few words to filter, ignoring case and accents, and pick a song by its number.
-- **Color Themes:** Four palettes (neon, minimal, retro and matrix). Your choice is remembered for the next session.
+- **Color Themes:** Ten palettes (neon, minimal, retro, matrix, sunset, ocean, sakura, vaporwave, forest and ice). Your choice is remembered for the next session.
 - **Friendly Prompt:** Commands with aliases, autocomplete with `Tab`, suggestions when you mistype, and `Ctrl+C` stops the song without closing the app.
 - **Standalone Executable:** One `build.ps1` creates `Lyrish.exe`, which runs with a double click on any Windows machine without installing Python.
 

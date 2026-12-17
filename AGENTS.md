@@ -22,7 +22,7 @@ The goal: **any local song plays, and its lyrics show up in real time.**
 
 ### Features
 
-- Interactive prompt with commands, autocomplete and color themes (neon, minimal, retro, matrix).
+- Interactive prompt with commands, autocomplete and color themes (neon, minimal, retro, matrix, sunset, ocean, sakura, vaporwave, forest, ice).
 - Saved music folders: the user adds a folder and Lyrish finds every song in it and its subfolders. Songs added by path are saved too.
 - History of played songs, and a menu to choose from the library with search.
 

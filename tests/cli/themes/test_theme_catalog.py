@@ -1,5 +1,15 @@
 """Tests del catálogo de temas."""
-from lyrish.cli.themes.catalog import DEFAULT_THEME, theme_or_default
+from lyrish.cli.themes.catalog import DEFAULT_THEME, THEMES, theme_or_default
+from lyrish.cli.views.banner_view import BANNER_HEIGHT
+
+
+def test_theme_names_are_unique() -> None:
+    names = [theme.name for theme in THEMES]
+    assert len(names) == len(set(names))
+
+
+def test_every_theme_colors_each_banner_row() -> None:
+    assert all(len(theme.gradient) == BANNER_HEIGHT for theme in THEMES)
 
 
 def test_saved_theme_is_used() -> None:

@@ -15,6 +15,7 @@ from lyrish.modules.library.service import LibraryService
 from lyrish.modules.lyrics.service import LyricsService
 from tests.fakes import (
     FakePlayer,
+    FixedLoudnessReader,
     FakeSongScanner,
     InMemoryLibraryStore,
     InMemorySettingsStore,
@@ -72,5 +73,5 @@ def session(
         library=LibraryService(library_store, scanner),
         settings=settings_store,
         song_reader=PathOnlySongReader(),
-        song_player=SongPlayer(player, LyricsService([]), skip_wait),
+        song_player=SongPlayer(player, LyricsService([]), FixedLoudnessReader(), skip_wait),
     )

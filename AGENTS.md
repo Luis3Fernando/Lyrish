@@ -35,7 +35,7 @@ The goal: **any local song plays, and its lyrics show up in real time.**
 ## Tech
 
 - Python >= 3.10
-- `rich` and `prompt_toolkit` for the terminal UI, `pygame` for playback, `mutagen` for audio tags
+- `rich` and `prompt_toolkit` for the terminal UI, `pygame` for playback, `numpy` to measure the song's volume, `mutagen` for audio tags
 - Run: `python -m lyrish` (or `lyrish` after `pip install -r requirements.txt`)
 - Test: `pytest`
 - Build the standalone `dist\Lyrish.exe`: `.\build.ps1` (PyInstaller, from the `build` extra)
@@ -73,6 +73,12 @@ lyrish/
 │   │   ├── interfaces.py      #   SettingsStore protocol
 │   │   └── adapters/
 │   │       └── document_settings_store.py
+│   ├── visualizer/
+│   │   ├── models.py          #   LoudnessProfile: energy of every 50 ms of the song
+│   │   ├── interfaces.py      #   LoudnessReader protocol
+│   │   ├── loudness_level.py  #   Volume level from 0 to 1 at a given time
+│   │   └── adapters/
+│   │       └── pygame_loudness_reader.py
 │   ├── storage/
 │   │   ├── interfaces.py      #   JsonDocument protocol
 │   │   └── adapters/

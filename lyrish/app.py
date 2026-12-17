@@ -29,6 +29,7 @@ from lyrish.modules.playback.playback_clock import PlaybackClock
 from lyrish.modules.settings.adapters.document_settings_store import DocumentSettingsStore
 from lyrish.modules.songs.adapters.mutagen_song_reader import MutagenSongReader
 from lyrish.modules.storage.adapters.json_file import JsonFile
+from lyrish.modules.visualizer.adapters.pygame_loudness_reader import PygameLoudnessReader
 
 APP_FOLDER_NAME = "Lyrish"
 LYRICS_FOLDER_NAME = "lyrics"
@@ -45,6 +46,7 @@ def main() -> None:
     song_player = SongPlayer(
         player=PygamePlayer(PlaybackClock(time.monotonic)),
         lyrics=_lyrics_service(data_folder / LYRICS_FOLDER_NAME),
+        loudness=PygameLoudnessReader(),
         wait=time.sleep,
     )
     session = Session(

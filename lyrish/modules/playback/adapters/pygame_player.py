@@ -1,14 +1,10 @@
 """Reproductor de audio basado en pygame.mixer."""
-import os
 from pathlib import Path
+
+import pygame
 
 from lyrish.modules.playback.interfaces import PlaybackError
 from lyrish.modules.playback.playback_clock import PlaybackClock
-
-PYGAME_WELCOME_MESSAGE_VARIABLE = "PYGAME_HIDE_SUPPORT_PROMPT"
-os.environ.setdefault(PYGAME_WELCOME_MESSAGE_VARIABLE, "1")
-
-import pygame
 
 
 class PygamePlayer:

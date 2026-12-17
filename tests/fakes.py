@@ -1,9 +1,10 @@
-"""Dobles de prueba que reemplazan a los adaptadores: reproductor, lector, biblioteca, configuración, documentos, carpetas y teclado falsos."""
+"""Dobles de prueba que reemplazan a los adaptadores: reproductor, lector, volumen, biblioteca, configuración, documentos, carpetas y teclado falsos."""
 from pathlib import Path
 
 from lyrish.modules.library.models import LibraryState
 from lyrish.modules.settings.models import Settings
 from lyrish.modules.songs.models import Song
+from lyrish.modules.visualizer.models import LoudnessProfile
 
 
 class FakePlayer:
@@ -33,6 +34,14 @@ class FakePlayer:
 
     def elapsed_seconds(self) -> float:
         return self.elapsed
+
+
+class FixedLoudnessReader:
+    def __init__(self, profile: LoudnessProfile | None = None) -> None:
+        self.profile = profile
+
+    def read(self, path: Path) -> LoudnessProfile | None:
+        return self.profile
 
 
 def skip_wait(seconds: float) -> None:

@@ -57,6 +57,7 @@ lyrish/
 │   ├── lyrics/     # LRC format, line timeline, lookup order, local/embedded/library/LRCLIB sources
 │   ├── library/    # Saved folders, played songs, history and search
 │   ├── settings/   # User preferences (chosen theme and language)
+│   ├── visualizer/ # How loud the song is at every moment, for the equalizer
 │   └── storage/    # JSON documents in the user's data folder
 └── cli/            # The interactive terminal
     ├── commands/   # One file per command, plus the catalog and registry
@@ -76,7 +77,7 @@ Only `adapters/` touch the disk, the network or the speakers. Everything else is
 | --- | --- |
 | **Language** | Python 3.10+ |
 | **Terminal UI** | Rich 15 · prompt_toolkit 3 |
-| **Audio** | pygame 2.6 (`pygame.mixer`) |
+| **Audio** | pygame 2.6 (`pygame.mixer`) · numpy (volume of the equalizer) |
 | **Tags** | mutagen 1.48 (ID3, Vorbis, MP4) |
 | **Lyrics** | LRC format · [LRCLIB API](https://lrclib.net) through `urllib` |
 | **Storage** | JSON and `.lrc` files in `%APPDATA%\Lyrish` |

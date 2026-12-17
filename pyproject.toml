@@ -13,6 +13,7 @@ dependencies = [
     "prompt_toolkit",
     "pygame",
     "mutagen",
+    "numpy",
 ]
 
 [project.optional-dependencies]

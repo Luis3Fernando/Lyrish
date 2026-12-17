@@ -12,7 +12,7 @@ from lyrish.modules.lyrics.models import LyricLine
 from lyrish.modules.lyrics.service import LyricsService
 from lyrish.modules.playback.interfaces import PlaybackError
 from lyrish.modules.songs.models import Song
-from tests.fakes import FakePlayer, ScriptedKeyboard, skip_wait
+from tests.fakes import FakePlayer, FixedLoudnessReader, ScriptedKeyboard, skip_wait
 
 SONG = Song(Path("cancion.mp3"))
 LYRICS = [LyricLine(1.0, "Primera"), LyricLine(5.0, "Segunda"), LyricLine(9.0, "Tercera")]
@@ -42,7 +42,7 @@ def test_shows_line_playing_and_reports_end(player: FakePlayer) -> None:
     output = StringIO()
     player.remaining_frames = 1
     player.elapsed = 6.0
-    SongPlayer(player, LyricsService([FixedLyricsSource()]), skip_wait).play(_interactive_terminal(output), SONG)
+    SongPlayer(player, LyricsService([FixedLyricsSource()]), FixedLoudnessReader(), skip_wait).play(_interactive_terminal(output), SONG)
     shown = output.getvalue()
     assert "Segunda" in shown
     assert "Terminó: cancion" in shown
@@ -53,19 +53,19 @@ def test_shows_line_playing_and_reports_end(player: FakePlayer) -> None:
 def test_without_lyrics_says_so(player: FakePlayer) -> None:
     output = StringIO()
     player.remaining_frames = 1
-    SongPlayer(player, LyricsService([]), skip_wait).play(_interactive_terminal(output), SONG)
+    SongPlayer(player, LyricsService([]), FixedLoudnessReader(), skip_wait).play(_interactive_terminal(output), SONG)
     assert "Letra no disponible" in output.getvalue()
 
 
 def test_ctrl_c_stops_song_and_returns(player: FakePlayer) -> None:
     output = StringIO()
     player.remaining_frames = 10
-    SongPlayer(player, LyricsService([]), _interrupt).play(_interactive_terminal(output), SONG)
+    SongPlayer(player, LyricsService([]), FixedLoudnessReader(), _interrupt).play(_interactive_terminal(output), SONG)
     assert "Detuviste cancion" in output.getvalue()
     assert player.stopped
 
 
 def test_playback_error_is_reported() -> None:
     output = StringIO()
-    SongPlayer(BrokenPlayer(), LyricsService([]), skip_wait).play(_interactive_terminal(output), SONG)
+    SongPlayer(BrokenPlayer(), LyricsService([]), FixedLoudnessReader(), skip_wait).play(_interactive_terminal(output), SONG)
     assert "No pude reproducir cancion: archivo dañado" in output.getvalue()

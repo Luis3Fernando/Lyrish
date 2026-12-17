@@ -11,7 +11,6 @@ from lyrish.modules.lyrics.models import LyricLine, LyricPosition
 from lyrish.modules.lyrics.typing_reveal import visible_characters
 from lyrish.modules.songs.models import Song
 
-TITLE_SYMBOL = "♪"
 TYPING_CURSOR = "▌"
 EMPTY_LINE = LyricLine(0.0, "")
 STOP_KEY = "Ctrl+C"
@@ -22,15 +21,17 @@ SECONDS_PER_MINUTE = 60
 CENTER = "center"
 
 
-def render_now_playing(song: Song, position: LyricPosition | None, elapsed_seconds: float, texts: Texts) -> Panel:
+def render_now_playing(
+    song: Song, position: LyricPosition | None, elapsed_seconds: float, level: float | None, texts: Texts
+) -> Panel:
     content = Group(
         _artist(song.artist),
-        _lyrics(position, elapsed_seconds, texts.no_lyrics),
+        _lyrics(position, elapsed_seconds, level, texts.no_lyrics),
         Text(),
         _progress(elapsed_seconds, song.duration_seconds),
         _stop_hint(texts.stops_song),
     )
-    return framed_panel(content, title=f"{TITLE_SYMBOL} {song.name}", expand=True)
+    return framed_panel(content, title=song.name, expand=True)
 
 
 def format_clock(seconds: float) -> str:
@@ -44,12 +45,14 @@ def _artist(artist: str | None) -> RenderableType:
     return Text(f"{artist}\n", style="accent", justify=CENTER)
 
 
-def _lyrics(position: LyricPosition | None, elapsed_seconds: float, no_lyrics: str) -> RenderableType:
+def _lyrics(
+    position: LyricPosition | None, elapsed_seconds: float, level: float | None, no_lyrics: str
+) -> RenderableType:
     if position is None:
-        return Group(render_equalizer(elapsed_seconds), Text(), Text(no_lyrics, style="muted", justify=CENTER))
+        return Group(render_equalizer(elapsed_seconds, level), Text(), Text(no_lyrics, style="muted", justify=CENTER))
     gap = find_gap(position, elapsed_seconds)
     if gap is not None:
-        return Group(Text(), render_interlude(gap, elapsed_seconds), Text())
+        return Group(Text(), render_interlude(gap, elapsed_seconds, level), Text())
     return Group(
         _previous_line(position.previous),
         _current_line(position, elapsed_seconds),

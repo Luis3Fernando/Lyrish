@@ -83,6 +83,7 @@ lyrish/
 │       ├── service.py         #   Tries the sources in order
 │       ├── lrc_parser.py      #   LRC format (read and write)
 │       ├── lyric_timeline.py  #   Which line is playing at a given time
+│       ├── typing_reveal.py   #   How many letters of the current line are typed so far
 │       ├── lyrics_file_name.py      #   File name of a song's lyrics in the library
 │       ├── lrclib_search.py         #   What to ask LRCLIB and which result to keep
 │       ├── saving_lyrics_source.py  #   Wraps a source and saves what it finds

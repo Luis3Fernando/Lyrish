@@ -9,7 +9,7 @@ from lyrish.modules.lyrics.service import LyricsService
 from lyrish.modules.playback.interfaces import PlaybackError, Player
 from lyrish.modules.songs.models import Song
 
-FRAME_SECONDS = 0.1
+FRAME_SECONDS = 0.04
 
 Wait = Callable[[float], None]
 

@@ -4,12 +4,13 @@ from pathlib import Path
 from rich.console import Console, RenderableType
 
 from lyrish.cli.themes.catalog import DEFAULT_THEME
-from lyrish.cli.views.now_playing_view import format_clock, render_now_playing
+from lyrish.cli.views.now_playing_view import TYPING_CURSOR, format_clock, render_now_playing
 from lyrish.modules.lyrics.models import LyricLine, LyricPosition
 from lyrish.modules.songs.models import Song
 
 CONSOLE_WIDTH = 80
 SONG = Song(Path("cancion.mp3"))
+POSITION = LyricPosition(LyricLine(1.0, "Antes"), LyricLine(2.0, "Ahora"), LyricLine(3.0, "Después"))
 
 
 def _text_of(renderable: RenderableType) -> str:
@@ -23,10 +24,20 @@ def test_formats_minutes_and_seconds() -> None:
     assert format_clock(83.9) == "1:23"
 
 
-def test_shows_surrounding_lines() -> None:
-    position = LyricPosition(LyricLine(1.0, "Antes"), LyricLine(2.0, "Ahora"), LyricLine(3.0, "Después"))
-    shown = _text_of(render_now_playing(SONG, position, 2.0))
-    assert all(text in shown for text in ("Antes", "Ahora", "Después", "cancion"))
+def test_shows_previous_and_typed_current_line() -> None:
+    shown = _text_of(render_now_playing(SONG, POSITION, 2.9))
+    assert all(text in shown for text in ("Antes", "Ahora", "cancion"))
+    assert TYPING_CURSOR not in shown
+
+
+def test_hides_upcoming_line() -> None:
+    assert "Después" not in _text_of(render_now_playing(SONG, POSITION, 2.9))
+
+
+def test_current_line_types_with_cursor() -> None:
+    shown = _text_of(render_now_playing(SONG, POSITION, 2.15))
+    assert f"Ah{TYPING_CURSOR}" in shown
+    assert "Ahora" not in shown
 
 
 def test_without_lyrics_says_so() -> None:

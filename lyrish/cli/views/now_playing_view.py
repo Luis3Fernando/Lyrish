@@ -5,10 +5,12 @@ from rich.text import Text
 
 from lyrish.cli.views.layout import framed_panel
 from lyrish.modules.lyrics.models import LyricLine, LyricPosition
+from lyrish.modules.lyrics.typing_reveal import visible_characters
 from lyrish.modules.songs.models import Song
 
 TITLE_SYMBOL = "♪"
 WAITING_SYMBOL = "♪"
+TYPING_CURSOR = "▌"
 NO_LYRICS_MESSAGE = "Letra no disponible para esta canción"
 BAR_WIDTH = 30
 BAR_FILLED = "━"
@@ -20,7 +22,7 @@ CENTER = "center"
 def render_now_playing(song: Song, position: LyricPosition | None, elapsed_seconds: float) -> Panel:
     content = Group(
         _artist(song.artist),
-        _lyrics(position),
+        _lyrics(position, elapsed_seconds),
         Text(),
         _progress(elapsed_seconds, song.duration_seconds),
         _stop_hint(),
@@ -39,23 +41,28 @@ def _artist(artist: str | None) -> RenderableType:
     return Text(f"{artist}\n", style="accent", justify=CENTER)
 
 
-def _lyrics(position: LyricPosition | None) -> RenderableType:
+def _lyrics(position: LyricPosition | None, elapsed_seconds: float) -> RenderableType:
     if position is None:
         return Text(NO_LYRICS_MESSAGE, style="muted", justify=CENTER)
     return Group(
-        _surrounding_line(position.previous),
-        _current_line(position.current),
-        _surrounding_line(position.upcoming),
+        _previous_line(position.previous),
+        _current_line(position, elapsed_seconds),
+        Text(),
     )
 
 
-def _surrounding_line(line: LyricLine | None) -> Text:
+def _previous_line(line: LyricLine | None) -> Text:
     return Text(line.text if line else "", style="muted", justify=CENTER)
 
 
-def _current_line(line: LyricLine | None) -> Text:
-    text = line.text if line and line.text else WAITING_SYMBOL
-    return Text(text, style="brand", justify=CENTER)
+def _current_line(position: LyricPosition, elapsed_seconds: float) -> Text:
+    line = position.current
+    if line is None or not line.text:
+        return Text(WAITING_SYMBOL, style="brand", justify=CENTER)
+    shown = visible_characters(position, elapsed_seconds)
+    if shown >= len(line.text):
+        return Text(line.text, style="brand", justify=CENTER)
+    return Text.assemble((line.text[:shown], "brand"), (TYPING_CURSOR, "accent"), justify=CENTER)
 
 
 def _progress(elapsed_seconds: float, duration_seconds: float | None) -> Text:

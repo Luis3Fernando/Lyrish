@@ -183,11 +183,11 @@ Paste the path of a song, or type `/ayuda` to see the commands. Every command al
 | Command | What it does |
 | --- | --- |
 | `C:\Music\song.mp3` | Plays the song with its lyrics |
-| `/menu [search]` | Lists your library (recent first) and plays the number you pick |
+| `/menu [search]` | Lists your library (recent first): pick a song with ↑↓ and Enter |
 | `/carpeta [path]` | Lists your music folders, or adds one |
-| `/quitar [number]` | Removes a saved folder |
-| `/tema [name]` | Lists the color themes, or switches to one |
-| `/idioma [code]` | Lists the languages, or switches to one (`es`, `en`) |
+| `/quitar [number]` | Removes a saved folder, chosen with ↑↓ or by its number |
+| `/tema [name]` | Pick a color theme with ↑↓ and Enter, or switch straight to one |
+| `/idioma [code]` | Pick the language with ↑↓ and Enter, or switch straight to one (`es`, `en`) |
 | `/limpiar` · `/salir` | Clears the screen · closes Lyrish |
 
 ### 4️⃣ Run the tests

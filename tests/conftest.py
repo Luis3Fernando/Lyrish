@@ -20,7 +20,7 @@ from tests.fakes import (
     InMemoryLibraryStore,
     InMemorySettingsStore,
     PathOnlySongReader,
-    ScriptedKeyboard,
+    ScriptedPicker,
     skip_wait,
 )
 
@@ -38,8 +38,8 @@ def player() -> FakePlayer:
 
 
 @pytest.fixture
-def keyboard() -> ScriptedKeyboard:
-    return ScriptedKeyboard()
+def picker() -> ScriptedPicker:
+    return ScriptedPicker()
 
 
 @pytest.fixture
@@ -61,14 +61,14 @@ def settings_store() -> InMemorySettingsStore:
 def session(
     output: StringIO,
     player: FakePlayer,
-    keyboard: ScriptedKeyboard,
+    picker: ScriptedPicker,
     library_store: InMemoryLibraryStore,
     scanner: FakeSongScanner,
     settings_store: InMemorySettingsStore,
 ) -> Session:
     console = Console(file=output, width=TEST_CONSOLE_WIDTH, color_system=None)
     return Session(
-        terminal=Terminal(console, DEFAULT_THEME, DEFAULT_LANGUAGE, keyboard),
+        terminal=Terminal(console, DEFAULT_THEME, DEFAULT_LANGUAGE, picker),
         commands=CommandRegistry(COMMANDS, LANGUAGES),
         library=LibraryService(library_store, scanner),
         settings=settings_store,

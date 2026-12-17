@@ -5,7 +5,7 @@ from lyrish.cli.dispatcher import handle_input
 from lyrish.cli.languages.catalog import DEFAULT_LANGUAGE, LANGUAGES
 from lyrish.cli.languages.english import ENGLISH
 from lyrish.cli.session import Session
-from tests.fakes import InMemorySettingsStore
+from tests.fakes import InMemorySettingsStore, ScriptedPicker
 
 
 def test_language_command_switches_language(session: Session, output: StringIO) -> None:
@@ -37,7 +37,17 @@ def test_unknown_language_keeps_current(session: Session, output: StringIO, sett
     assert "No existe el idioma" in output.getvalue()
 
 
-def test_without_arguments_lists_languages(session: Session, output: StringIO) -> None:
+def test_without_arguments_offers_every_language(session: Session, picker: ScriptedPicker) -> None:
     handle_input(session, "/idioma")
-    assert all(language.name in output.getvalue() for language in LANGUAGES)
-    assert "/idioma [código]" in output.getvalue()
+    assert all(language.name in picker.offered_text() for language in LANGUAGES)
+
+
+def test_chosen_language_is_applied(session: Session, picker: ScriptedPicker) -> None:
+    picker.choices.append(LANGUAGES.index(ENGLISH))
+    handle_input(session, "/idioma")
+    assert session.terminal.language == ENGLISH
+
+
+def test_cancelling_the_choice_keeps_the_language(session: Session) -> None:
+    handle_input(session, "/idioma")
+    assert session.terminal.language == DEFAULT_LANGUAGE

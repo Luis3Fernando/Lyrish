@@ -12,7 +12,7 @@ from lyrish.modules.lyrics.models import LyricLine
 from lyrish.modules.lyrics.service import LyricsService
 from lyrish.modules.playback.interfaces import PlaybackError
 from lyrish.modules.songs.models import Song
-from tests.fakes import FakePlayer, FixedLoudnessReader, ScriptedKeyboard, skip_wait
+from tests.fakes import FakePlayer, FixedLoudnessReader, ScriptedPicker, skip_wait
 
 SONG = Song(Path("cancion.mp3"))
 LYRICS = [LyricLine(1.0, "Primera"), LyricLine(5.0, "Segunda"), LyricLine(9.0, "Tercera")]
@@ -31,7 +31,7 @@ class BrokenPlayer(FakePlayer):
 
 def _interactive_terminal(output: StringIO) -> Terminal:
     console = Console(file=output, width=TERMINAL_WIDTH, force_terminal=True, color_system=None)
-    return Terminal(console, DEFAULT_THEME, DEFAULT_LANGUAGE, ScriptedKeyboard())
+    return Terminal(console, DEFAULT_THEME, DEFAULT_LANGUAGE, ScriptedPicker())
 
 
 def _interrupt(seconds: float) -> None:

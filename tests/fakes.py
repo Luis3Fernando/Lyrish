@@ -1,6 +1,9 @@
-"""Dobles de prueba que reemplazan a los adaptadores: reproductor, lector, volumen, biblioteca, configuración, documentos, carpetas y teclado falsos."""
+"""Dobles de prueba que reemplazan a los adaptadores: reproductor, lector, volumen, biblioteca, configuración, documentos, carpetas y selector falsos."""
 from pathlib import Path
+from typing import Sequence
 
+from lyrish.cli.themes.models import ColorTheme
+from lyrish.cli.views.layout import ChoiceLabel
 from lyrish.modules.library.models import LibraryState
 from lyrish.modules.settings.models import Settings
 from lyrish.modules.songs.models import Song
@@ -72,14 +75,21 @@ class FakeSongScanner:
         return self.songs_by_folder.get(folder, ())
 
 
-class ScriptedKeyboard:
+class ScriptedPicker:
     def __init__(self) -> None:
-        self.answers: list[str] = []
+        self.choices: list[int | None] = []
+        self.offered: list[Sequence[ChoiceLabel]] = []
+        self.default_indexes: list[int] = []
 
-    def __call__(self) -> str:
-        if not self.answers:
-            raise EOFError
-        return self.answers.pop(0)
+    def __call__(
+        self, message: ChoiceLabel, labels: Sequence[ChoiceLabel], default_index: int, theme: ColorTheme
+    ) -> int | None:
+        self.offered.append(labels)
+        self.default_indexes.append(default_index)
+        return self.choices.pop(0) if self.choices else None
+
+    def offered_text(self) -> str:
+        return "\n".join("".join(text for _, text in label) for labels in self.offered for label in labels)
 
 
 class InMemorySettingsStore:

@@ -18,9 +18,9 @@ ENGLISH = Language(
         remove_folder_command=CommandText(
             "/remove", "Removes a folder from your library", aliases=("/remove-folder",), usage="[number]"
         ),
-        theme_command=CommandText("/theme", "Lists the themes or switches to one", usage="[name]"),
+        theme_command=CommandText("/theme", "Picks a color theme", usage="[name]"),
         language_command=CommandText(
-            "/language", "Lists the languages or switches to one", aliases=("/lang",), usage="[code]"
+            "/language", "Picks the interface language", aliases=("/lang",), usage="[code]"
         ),
         clear_command=CommandText("/clear", "Clears the screen", aliases=("/cls",)),
         exit_command=CommandText("/exit", "Closes Lyrish", aliases=("/quit", "/q")),
@@ -28,6 +28,7 @@ ENGLISH = Language(
         welcome_hint="Paste the path of a song or type {command} to see the commands.",
         farewell="Thanks for using Lyrish. See you next time!",
         cancelled="Cancelled.",
+        choice_hint="↑↓ to move · Enter to choose · Esc to go back",
         unknown_command="Unknown command: {name}. {hint}",
         did_you_mean="Did you mean {name}?",
         see_commands="Type {command} to see the commands.",
@@ -54,19 +55,16 @@ ENGLISH = Language(
         folders_title="Music folders",
         remove_folder_hint="Use {command} to remove one.",
         no_saved_folders="You have no saved folders.",
-        folder_to_remove_question="Number of the folder to remove (Enter to go back):",
+        folder_to_remove_question="Choose the folder to remove",
         folder_removed="Removed the folder {folder}. Songs you already played stay in your history.",
-        song_question="Number of the song (Enter to go back):",
+        song_question="Choose a song",
         no_song_matches="No song matches '{query}'.",
         empty_library="Your library is empty. Paste the path of a song or add a folder with {command}.",
-        library_title="Library",
         more_songs_hint="There are {count} more. Use {command} to filter.",
-        themes_title="Themes",
-        change_theme_hint="Use {command} to switch.",
+        theme_question="Choose a theme",
         unknown_theme="There is no theme '{name}'. Available: {available}",
         theme_activated="Theme '{name}' activated.",
-        languages_title="Languages",
-        change_language_hint="Use {command} to switch.",
+        language_question="Choose a language",
         unknown_language="There is no language '{name}'. Available: {available}",
         language_activated="Language switched to English.",
     ),

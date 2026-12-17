@@ -35,6 +35,7 @@ class Texts:
     welcome_hint: str
     farewell: str
     cancelled: str
+    choice_hint: str
     unknown_command: str
     did_you_mean: str
     see_commands: str
@@ -66,14 +67,11 @@ class Texts:
     song_question: str
     no_song_matches: str
     empty_library: str
-    library_title: str
     more_songs_hint: str
-    themes_title: str
-    change_theme_hint: str
+    theme_question: str
     unknown_theme: str
     theme_activated: str
-    languages_title: str
-    change_language_hint: str
+    language_question: str
     unknown_language: str
     language_activated: str
 

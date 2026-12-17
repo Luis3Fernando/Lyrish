@@ -11,6 +11,10 @@ PANEL_FRAME_WIDTH = 2 * (PANEL_HORIZONTAL_PADDING + PANEL_BORDER_WIDTH)
 TABLE_PADDING = (0, 2)
 COMMAND_SLOT = "\x00"
 
+COLUMN_GAP = "  "
+
+ChoiceLabel = tuple[tuple[str, str], ...]
+
 
 def framed_panel(content: RenderableType, title: str | None = None, expand: bool = False) -> Panel:
     return Panel(

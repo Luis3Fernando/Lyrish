@@ -1,8 +1,8 @@
-"""Comando /quitar: quita de la biblioteca una carpeta de música guardada."""
+"""Comando /quitar: quita de la biblioteca una carpeta de música guardada, elegida con las flechas o por su número."""
 from lyrish.cli.commands.command import Command
-from lyrish.cli.number_choice import ask_for_choice, pick_by_number
+from lyrish.cli.number_choice import pick_by_number
 from lyrish.cli.session import Session
-from lyrish.cli.views.folder_list_view import render_folder_list
+from lyrish.cli.views.folder_choices_view import folder_choices
 
 
 def _remove_folder(session: Session, arguments: str) -> None:
@@ -15,8 +15,7 @@ def _remove_folder(session: Session, arguments: str) -> None:
     if arguments:
         folder = pick_by_number(terminal, folders, arguments)
     else:
-        terminal.show(render_folder_list(folders, texts))
-        folder = ask_for_choice(terminal, folders, texts.folder_to_remove_question)
+        folder = terminal.choose(texts.folder_to_remove_question, folders, folder_choices(folders, terminal.theme))
     if folder is None:
         return
     session.library.remove_folder(folder)

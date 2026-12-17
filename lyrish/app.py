@@ -5,6 +5,7 @@ from pathlib import Path
 
 from rich.console import Console
 
+from lyrish.cli.arrow_picker import pick_with_arrows
 from lyrish.cli.commands.catalog import COMMANDS
 from lyrish.cli.commands.command_registry import CommandRegistry
 from lyrish.cli.languages.catalog import LANGUAGES, language_or_default
@@ -50,7 +51,7 @@ def main() -> None:
         wait=time.sleep,
     )
     session = Session(
-        terminal=Terminal(Console(), theme_or_default(saved.theme), language_or_default(saved.language), input),
+        terminal=Terminal(Console(), theme_or_default(saved.theme), language_or_default(saved.language), pick_with_arrows),
         commands=CommandRegistry(COMMANDS, LANGUAGES),
         library=LibraryService(
             DocumentLibraryStore(JsonFile(data_folder / LIBRARY_FILE_NAME)),

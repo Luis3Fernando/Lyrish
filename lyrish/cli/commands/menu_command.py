@@ -1,22 +1,23 @@
-"""Comando /menu: muestra la biblioteca con títulos de las etiquetas, filtra con una búsqueda y reproduce la elegida."""
+"""Comando /menu: elige con las flechas una canción de la biblioteca, con títulos de las etiquetas y filtrada por una búsqueda, y la reproduce."""
 from lyrish.cli.commands.command import Command
-from lyrish.cli.number_choice import ask_for_choice
 from lyrish.cli.session import Session
 from lyrish.cli.song_opener import play_file
-from lyrish.cli.views.song_menu_view import MenuRow, render_song_menu
+from lyrish.cli.views.song_choices_view import MenuRow, render_hidden_songs_hint, song_choices
 
 MENU_LIMIT = 30
 
 
 def _show_menu(session: Session, arguments: str) -> None:
-    texts = session.terminal.texts
+    terminal = session.terminal
     entries = session.library.search(arguments)
     if not entries:
         _report_empty(session, arguments)
         return
     rows = [MenuRow(session.song_reader.read(entry.path), entry.is_recent) for entry in entries[:MENU_LIMIT]]
-    session.terminal.show(render_song_menu(rows, len(entries) - len(rows), texts))
-    chosen = ask_for_choice(session.terminal, rows, texts.song_question)
+    hidden_count = len(entries) - len(rows)
+    if hidden_count:
+        terminal.show(render_hidden_songs_hint(hidden_count, terminal.texts))
+    chosen = terminal.choose(terminal.texts.song_question, rows, song_choices(rows, terminal.theme))
     if chosen is not None:
         play_file(session, chosen.song.path)
 

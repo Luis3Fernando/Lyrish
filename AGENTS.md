@@ -25,6 +25,7 @@ The goal: **any local song plays, and its lyrics show up in real time.**
 - Interactive prompt in Spanish or English, with commands, autocomplete and color themes (neon, minimal, retro, matrix, sunset, ocean, sakura, vaporwave, forest, ice).
 - Saved music folders: the user adds a folder and Lyrish finds every song in it and its subfolders. Songs added by path are saved too.
 - History of played songs, and a menu to choose from the library with search.
+- Lists (themes, languages, songs, folders to remove) are chosen with the arrow keys and Enter; Esc goes back.
 
 ### Out of scope (for now)
 
@@ -106,7 +107,8 @@ lyrish/
     ├── dispatcher.py          #   Routes input to a command or to a song
     ├── song_opener.py         #   Opens a song from a pasted path and remembers it
     ├── user_path.py           #   Turns a pasted path (with or without quotes) into a Path
-    ├── number_choice.py       #   Picks an option from a numbered list
+    ├── number_choice.py       #   Picks an option from a numbered list by a typed number
+    ├── arrow_picker.py        #   Chooses an option with the arrow keys (prompt_toolkit)
     ├── song_player.py         #   Plays a song with live lyrics until it ends or Ctrl+C
     ├── completer.py           #   Autocomplete
     ├── session.py             #   Session state
@@ -140,7 +142,7 @@ Every module in `modules/` uses the same file names, so any module reads the sam
 |---------------|-------|-----------------|
 | `commands/<name>_command.py` | One command: its handler and its `Command` constant (`THEME_COMMAND`) | controller |
 | `commands/catalog.py` | The tuple of all commands. Adding a command is adding it here | module `controllers` |
-| `views/<name>_view.py` | Functions `render_*` that return rich renderables. They never print | components |
+| `views/<name>_view.py` | Functions `render_*` that return rich renderables, or `*_choices` that return the labels of a list chosen with the arrows. They never print | components |
 | `views/layout.py` | Shared visual pieces: panel, indent, paddings | shared styles |
 | `themes/catalog.py` | The tuple of all themes | config |
 | `languages/<language>.py` | Every text the user sees, in one language (`Texts`) | i18n files |

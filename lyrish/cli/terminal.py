@@ -1,7 +1,7 @@
-"""Consola de la app: dibuja vistas y mensajes con el tema y el idioma activos."""
+"""Consola de la app: dibuja vistas y mensajes con el tema y el idioma activos, y deja elegir opciones con las flechas."""
 from contextlib import contextmanager
 from functools import partial
-from typing import Callable, Iterator
+from typing import Callable, Iterator, Sequence, TypeVar
 
 from rich.console import Console, RenderableType
 from rich.live import Live
@@ -10,18 +10,21 @@ from rich.text import Text
 
 from lyrish.cli.languages.models import Language, Texts
 from lyrish.cli.themes.models import ColorTheme
-from lyrish.cli.views.layout import INDENT
+from lyrish.cli.views.layout import INDENT, ChoiceLabel
 
 LiveUpdate = Callable[[RenderableType], None]
-ReadLine = Callable[[], str]
+PickOption = Callable[[ChoiceLabel, Sequence[ChoiceLabel], int, ColorTheme], int | None]
+Option = TypeVar("Option")
+
+QUESTION_SYMBOL = "? "
 
 
 class Terminal:
-    def __init__(self, console: Console, theme: ColorTheme, language: Language, read_line: ReadLine) -> None:
+    def __init__(self, console: Console, theme: ColorTheme, language: Language, pick_option: PickOption) -> None:
         self._console = console
         self._theme = theme
         self._language = language
-        self._read_line = read_line
+        self._pick_option = pick_option
         console.push_theme(theme.to_rich_theme())
 
     @property
@@ -64,12 +67,12 @@ class Terminal:
         with self._console.status(Text(message, style="muted"), spinner_style="accent"):
             yield
 
-    def ask(self, question: str) -> str:
-        self._console.print(f"{INDENT}[accent]?[/accent] [text]{escape(question)}[/text] ", end="")
-        try:
-            return self._read_line().strip()
-        except EOFError:
-            return ""
+    def choose(
+        self, question: str, options: Sequence[Option], labels: Sequence[ChoiceLabel], current: Option | None = None
+    ) -> Option | None:
+        default_index = options.index(current) if current in options else 0
+        index = self._pick_option(self._choice_message(question), labels, default_index, self._theme)
+        return None if index is None else options[index]
 
     def info(self, message: str) -> None:
         self._show_message("accent", "›", message)
@@ -82,6 +85,15 @@ class Terminal:
 
     def error(self, message: str) -> None:
         self._show_message("error", "✖", message)
+
+    def _choice_message(self, question: str) -> ChoiceLabel:
+        theme = self._theme
+        return (
+            (f"bold {theme.accent}", QUESTION_SYMBOL),
+            (theme.text, question),
+            ("", "\n"),
+            (theme.muted, self.texts.choice_hint),
+        )
 
     def _show_message(self, style: str, symbol: str, message: str) -> None:
         self._console.print(f"{INDENT}[{style}]{symbol}[/{style}] [text]{escape(message)}[/text]")

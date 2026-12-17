@@ -31,13 +31,14 @@
 
 ## 🚀 Features
 
-- **Synced Lyrics:** The current line glows in the middle, with the previous and next lines around it and a progress bar with the elapsed and total time.
+- **Synced Lyrics:** The current line types itself letter by letter, at the pace of the song, under the previous line. The next line stays hidden, with a progress bar showing the elapsed and total time.
+- **Music Without Lyrics:** During the intro and instrumental breaks the lyrics clear and an equalizer moves with the song's real volume: tall bars for a loud song, low and soft ones for a ballad. Three dots count down the last seconds before the lyrics come back.
 - **Automatic Lyrics Lookup:** Lyrish tries four places in order and stops at the first match: a `.lrc` file next to the song, lyrics embedded in its tags, its own lyrics library and [LRCLIB](https://lrclib.net). If nothing is found, the song plays anyway.
 - **Works Offline:** Every lyric found online is saved to the library as a readable `.lrc` file, so the next time it loads instantly without internet.
 - **Reads Your Tags:** Title, artist and duration come from the file's tags. Lyrish plays MP3, WAV, OGG and FLAC. The duration is used to pick the right version of the lyrics.
 - **Music Library:** Save your music folders and Lyrish finds every song in them and their subfolders. Songs opened by path and a history of recent plays are saved too.
-- **Searchable Menu:** `/menu` lists your library with recent songs first. Type a few words to filter, ignoring case and accents, and pick a song by its number.
-- **Color Themes:** Ten palettes (neon, minimal, retro, matrix, sunset, ocean, sakura, vaporwave, forest and ice). Your choice is remembered for the next session.
+- **Searchable Menu:** `/menu` lists your library with recent songs first. Type a few words to filter, ignoring case and accents, and pick a song with the arrow keys.
+- **Color Themes:** Ten palettes (neon, minimal, retro, matrix, sunset, ocean, sakura, vaporwave, forest and ice). Pick one with the arrow keys and it is remembered for the next session.
 - **Spanish or English:** `/idioma en` (or `/language es`) switches the whole interface, and the choice is remembered too.
 - **Friendly Prompt:** Commands with aliases, autocomplete with `Tab`, suggestions when you mistype, and `Ctrl+C` stops the song without closing the app.
 - **Standalone Executable:** One `build.ps1` creates `Lyrish.exe`, which runs with a double click on any Windows machine without installing Python.
@@ -123,16 +124,23 @@ LyricsService([
 <div align="center">
   <table>
     <tr>
-      <td align="center"><b>Now Playing · neon</b><br><img src="./screenshots/playing-neon.png" width="380"/></td>
-      <td align="center"><b>Library Menu</b><br><img src="./screenshots/menu.png" width="380"/></td>
+      <td align="center"><b>Now Playing · neon</b><br><sub>the line types itself</sub><br><img src="./screenshots/playing-neon.png" width="380"/></td>
+      <td align="center"><b>Library Menu</b><br><sub>pick with ↑↓ and Enter</sub><br><img src="./screenshots/menu.png" width="380"/></td>
+    </tr>
+    <tr>
+      <td align="center"><b>Instrumental Break · sunset</b><br><sub>the equalizer follows the volume</sub><br><img src="./screenshots/interlude-equalizer.png" width="380"/></td>
+      <td align="center"><b>Countdown · ocean</b><br><sub>the lyrics are about to come back</sub><br><img src="./screenshots/interlude-countdown.png" width="380"/></td>
     </tr>
     <tr>
       <td align="center"><b>Now Playing · retro</b><br><img src="./screenshots/playing-retro.png" width="380"/></td>
       <td align="center"><b>Now Playing · matrix</b><br><img src="./screenshots/playing-matrix.png" width="380"/></td>
     </tr>
     <tr>
-      <td align="center"><b>Now Playing · minimal</b><br><img src="./screenshots/playing-minimal.png" width="380"/></td>
+      <td align="center"><b>Now Playing · minimal · English</b><br><img src="./screenshots/playing-minimal.png" width="380"/></td>
       <td align="center"><b>Color Themes</b><br><img src="./screenshots/themes.png" width="380"/></td>
+    </tr>
+    <tr>
+      <td align="center" colspan="2"><b>Language</b><br><img src="./screenshots/language.png" width="380"/></td>
     </tr>
     <tr>
       <td align="center" colspan="2"><b>Commands</b><br><img src="./screenshots/help.png" width="560"/></td>

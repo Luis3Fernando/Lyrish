@@ -6,6 +6,7 @@ from rich.console import Console, RenderableType
 from lyrish.cli.languages.catalog import DEFAULT_LANGUAGE
 from lyrish.cli.languages.english import ENGLISH
 from lyrish.cli.themes.catalog import DEFAULT_THEME
+from lyrish.cli.views.interlude_view import BAR_LEVELS, DOT_FILLED
 from lyrish.cli.views.now_playing_view import TYPING_CURSOR, format_clock, render_now_playing
 from lyrish.modules.lyrics.models import LyricLine, LyricPosition
 from lyrish.modules.songs.models import Song
@@ -69,3 +70,30 @@ def test_speaks_the_given_language() -> None:
     shown = _text_of(render_now_playing(SONG, None, 0.0, ENGLISH.texts))
     assert "Lyrics not available" in shown
     assert "stops the song" in shown
+
+
+def test_intro_shows_countdown_before_first_line() -> None:
+    position = LyricPosition(None, None, LyricLine(10.0, "Primera"))
+    shown = _text_of(render_now_playing(SONG, position, 9.5, TEXTS))
+    assert DOT_FILLED in shown
+    assert "Primera" not in shown
+
+
+def test_instrumental_break_clears_the_lyrics() -> None:
+    position = LyricPosition(LyricLine(1.0, "Antes"), LyricLine(5.0, ""), LyricLine(40.0, "Después"))
+    shown = _text_of(render_now_playing(SONG, position, 10.0, TEXTS))
+    assert "Antes" not in shown
+    assert any(level in shown for level in BAR_LEVELS)
+
+
+def test_held_line_is_cleared_while_music_plays() -> None:
+    position = LyricPosition(LyricLine(1.0, "Antes"), LyricLine(5.0, "Larga"), LyricLine(40.0, "Después"))
+    shown = _text_of(render_now_playing(SONG, position, 20.0, TEXTS))
+    assert "Larga" not in shown
+    assert "Antes" not in shown
+    assert any(level in shown for level in BAR_LEVELS)
+
+
+def test_without_lyrics_the_equalizer_plays() -> None:
+    shown = _text_of(render_now_playing(SONG, None, 3.0, TEXTS))
+    assert any(level in shown for level in BAR_LEVELS)

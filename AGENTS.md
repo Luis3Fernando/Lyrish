@@ -78,12 +78,13 @@ lyrish/
 │   │   └── adapters/
 │   │       └── json_file.py   #   JSON file in the user's config directory
 │   └── lyrics/
-│       ├── models.py          #   LyricLine, LyricPosition
+│       ├── models.py          #   LyricLine, LyricPosition, LyricGap
 │       ├── interfaces.py      #   LyricsSource, LyricsStore, JsonHttpClient protocols
 │       ├── service.py         #   Tries the sources in order
 │       ├── lrc_parser.py      #   LRC format (read and write)
 │       ├── lyric_timeline.py  #   Which line is playing at a given time
 │       ├── typing_reveal.py   #   How many letters of the current line are typed so far
+│       ├── lyric_gap.py       #   Whether the lyrics are paused and how the countdown goes
 │       ├── lyrics_file_name.py      #   File name of a song's lyrics in the library
 │       ├── lrclib_search.py         #   What to ask LRCLIB and which result to keep
 │       ├── saving_lyrics_source.py  #   Wraps a source and saves what it finds

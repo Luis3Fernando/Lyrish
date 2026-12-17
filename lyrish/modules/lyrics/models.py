@@ -13,3 +13,8 @@ class LyricPosition:
     previous: LyricLine | None
     current: LyricLine | None
     upcoming: LyricLine | None
+
+
+@dataclass(frozen=True)
+class LyricGap:
+    countdown: float | None

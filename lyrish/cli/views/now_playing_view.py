@@ -4,14 +4,16 @@ from rich.panel import Panel
 from rich.text import Text
 
 from lyrish.cli.languages.models import Texts
+from lyrish.cli.views.interlude_view import render_equalizer, render_interlude
 from lyrish.cli.views.layout import framed_panel
+from lyrish.modules.lyrics.lyric_gap import find_gap
 from lyrish.modules.lyrics.models import LyricLine, LyricPosition
 from lyrish.modules.lyrics.typing_reveal import visible_characters
 from lyrish.modules.songs.models import Song
 
 TITLE_SYMBOL = "♪"
-WAITING_SYMBOL = "♪"
 TYPING_CURSOR = "▌"
+EMPTY_LINE = LyricLine(0.0, "")
 STOP_KEY = "Ctrl+C"
 BAR_WIDTH = 30
 BAR_FILLED = "━"
@@ -44,7 +46,10 @@ def _artist(artist: str | None) -> RenderableType:
 
 def _lyrics(position: LyricPosition | None, elapsed_seconds: float, no_lyrics: str) -> RenderableType:
     if position is None:
-        return Text(no_lyrics, style="muted", justify=CENTER)
+        return Group(render_equalizer(elapsed_seconds), Text(), Text(no_lyrics, style="muted", justify=CENTER))
+    gap = find_gap(position, elapsed_seconds)
+    if gap is not None:
+        return Group(Text(), render_interlude(gap, elapsed_seconds), Text())
     return Group(
         _previous_line(position.previous),
         _current_line(position, elapsed_seconds),
@@ -57,9 +62,7 @@ def _previous_line(line: LyricLine | None) -> Text:
 
 
 def _current_line(position: LyricPosition, elapsed_seconds: float) -> Text:
-    line = position.current
-    if line is None or not line.text:
-        return Text(WAITING_SYMBOL, style="brand", justify=CENTER)
+    line = position.current or EMPTY_LINE
     shown = visible_characters(position, elapsed_seconds)
     if shown >= len(line.text):
         return Text(line.text, style="brand", justify=CENTER)
